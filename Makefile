@@ -1,0 +1,21 @@
+NAME = push_swap
+SRC = ft_printf.c ft_putchar.c ft_putnmbr.c ft_putstr.c ft_putnmbr_base.c \
+	ft_push_swap.c
+OBJS = $(SRC:.c=.o)
+AR = ar rcs
+CC = cc
+FLAGS = -Wall -Wextra -Werror
+
+all: $(NAME)
+
+$(NAME):$(OBJS)
+	$(AR) $(NAME) $(OBJS)
+%.o:%.c ft_printf.h
+	$(CC) $(FLAGS) -c $< -o $@
+clean:
+	rm -f $(OBJS)
+fclean:clean
+	rm -f $(NAME)
+re:fclean all
+
+.PHONY:clean
