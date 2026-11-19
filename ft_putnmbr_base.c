@@ -6,7 +6,7 @@
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 10:18:01 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/10 08:46:31 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/11/19 09:48:21 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ int	ft_putnmbr_base(unsigned long number, char Char)
 
 	size = 0;
 	if (Char == 'p' && number == 0)
-		return (ft_printf("(nil)"));
+		return (ft_putstr("(nil)"));
 	if (Char == 'p')
 		return (ft_print_memory(number));
 	else if (Char == 'x')

@@ -5,9 +5,14 @@ OBJS = $(SRC:.c=.o)
 AR = ar rcs
 CC = cc
 FLAGS = -Wall -Wextra -Werror
+MAIN = main.c
+OUT = a.out
 
-all: $(NAME)
-
+all: $(OUT)
+	-./a.out
+	clean
+$(OUT) : $(NAME) $(MAIN)
+	$(CC) $(NAME) $(MAIN)
 $(NAME):$(OBJS)
 	$(AR) $(NAME) $(OBJS)
 %.o:%.c ft_printf.h
@@ -15,7 +20,7 @@ $(NAME):$(OBJS)
 clean:
 	rm -f $(OBJS)
 fclean:clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(OUT) 
 re:fclean all
 
 .PHONY:clean
