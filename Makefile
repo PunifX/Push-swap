@@ -15,7 +15,7 @@ $(OUT) : $(NAME) $(MAIN)
 	$(CC) $(NAME) $(MAIN)
 $(NAME):$(OBJS)
 	$(AR) $(NAME) $(OBJS)
-%.o:%.c ft_printf.h
+%.o:%.c ft_printf.h push_swap.h
 	$(CC) $(FLAGS) -c $< -o $@
 clean:
 	rm -f $(OBJS)
