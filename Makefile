@@ -1,6 +1,6 @@
 NAME = push_swap
 SRC = ft_printf.c ft_putchar.c ft_putnmbr.c ft_putstr.c ft_putnmbr_base.c \
-	ft_push_swap.c
+	ft_push_swap.c ft_atoi.c ft_split.c ft_strcmp.c
 OBJS = $(SRC:.c=.o)
 AR = ar rcs
 CC = cc
