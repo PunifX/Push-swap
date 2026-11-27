@@ -8,7 +8,7 @@ int     ft_strcmp(char  *src,char   *dest)
     if(!src || !dest)
         return  (-1);
     index = 0;
-    while(src[i])
+    while(src[index])
     {
         if(src[index] != dest[index])
             return (-1);
