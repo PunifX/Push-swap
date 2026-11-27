@@ -5,7 +5,7 @@ int ft_atoi(char *s)
     int i = 0;
     int sign =  0;
     long res = 0;
-    if (invalid_para(s))
+    if (is_valid_para(s))
         return (error_handler());
     while (s[i] == ' ' || (i >= 9 && i <= 13))
         i++;
@@ -20,7 +20,7 @@ int ft_atoi(char *s)
         res = (res * 10) + s[i] - '0';
         i++;
     }
-    if (res >= INT_MAX || res <= INT_MIN)
+    if (res > INT_MAX || res < INT_MIN)
         return (error_handler());
     if (sign)
         return (res * -1);
