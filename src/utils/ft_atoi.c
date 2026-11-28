@@ -6,11 +6,11 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:26:21 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/27 23:26:22 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 10:41:07 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "./include/push_swap.h"
 
 int ft_atoi(char *s)
 {
