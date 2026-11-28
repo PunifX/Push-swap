@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/28 13:25:24 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 13:42:54 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,11 @@ int	ft_putchar(char Char);
 int	ft_putnmbr(long number, char Char);
 int	ft_putstr(char *String);
 float compute_disorder(t_stack *stack);
-int rra(t_stack *stack_a, int nb_rev_rotation);
-int rrb(t_stack *stack_b, int nb_rev_rotation);
-int rrr(t_stack *stack_a, t_stack *stack_b, int nb_rev_rotation);
-int ra(t_stack *stack_a, int nb_rotate);
-int rb(t_stack *stack_b, int nb_rotate);
-int rr(t_stack *stack_a, t_stack *stack_b, int nb_rotate);
+int rra(t_stack *stack_a, t_ops *ops, int nb_rev_rotation);
+int rrb(t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
+int rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
+int ra(t_stack *stack_a, t_ops *ops, int nb_rotate);
+int rb(t_stack *stack_b, t_ops *ops, int nb_rotate);
+int rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rotate);
 
 #endif
