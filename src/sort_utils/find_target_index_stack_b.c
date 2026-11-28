@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   find_target_index.c                                :+:      :+:    :+:   */
+/*   find_target_index_stack_b.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:16:08 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 14:16:51 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 15:22:00 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./include/push_swap.h"
 
-int find_target_index(t_stack *stack_b, int val)
+int find_target_index_stack_b(t_stack *stack_b, int val)
 {
     int i = 0;
     int target_idx = -1;
@@ -37,33 +37,5 @@ int find_target_index(t_stack *stack_b, int val)
     }
     if (target_idx == -1)
         return (b_max_idx);
-    return (target_idx);
-}
-
-int find_target_index_stack_a(t_stack *stack_a, int val)
-{
-    int i = 0;
-    int target_idx = -1;
-    int best_largest = INT_MAX;
-    int a_min_idx = 0;
-    int a_min_val = INT_MAX;
-    t_node *curr = stack_a->head;
-    while (i < stack_a->size)
-    {
-        if (curr->value < a_min_val)
-        {
-            a_min_val = curr->value;
-            a_min_idx = i;
-        }
-        if (curr->value > val && curr->value < best_largest)
-        {
-            best_largest = curr->value;
-            target_idx = i;
-        }
-        curr = curr->next;
-        i++;
-    }
-    if (target_idx == -1)
-        return (a_min_idx);
     return (target_idx);
 }
