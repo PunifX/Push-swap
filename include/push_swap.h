@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/27 23:20:40 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:51:53 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,19 @@ typedef struct s_stack
 
 int     ft_strcmp(char  *src,char   *dest);
 int     ft_atoi(char    *str);
-int is_valid_para(char *s)
+int is_valid_para(char *s);
+int has_duplicate(t_stack *stack_a, int value);
+int error_handler();
 int	ft_printf(const char *format, ...);
 int	ft_putchar(char Char);
 int	ft_putnmbr(long number, char Char);
 int	ft_putstr(char *String);
+float compute_disorder(t_stack *stack);
+int rra(t_stack *stack_a, int nb_rev_rotation);
+int rrb(t_stack *stack_b, int nb_rev_rotation);
+int rrr(t_stack *stack_a, t_stack *stack_b, int nb_rev_rotation);
+int ra(t_stack *stack_a, int nb_rotate);
+int rb(t_stack *stack_b, int nb_rotate);
+int rr(t_stack *stack_a, t_stack *stack_b, int nb_rotate);
 
 #endif
