@@ -6,46 +6,65 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:25:00 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 15:14:33 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 15:18:39 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./include/push_swap.h"
 
-int insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+
+static void handle_ops(t_stack *stack, t_ops *ops, int target_idx, 
+    int (*rotate)(t_stack *, t_ops *, int), int (*rev_rotate)(t_stack *, t_ops *, int))
 {
-    int res;
+    if (target_idx <= stack->size / 2)
+        rotate(stack, ops, target_idx);
+    if (target_idx > stack->size / 2)
+        rev_rotate(stack, ops, stack->size - target_idx);  
+}
+
+static void is_stack_a_size_3(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+{
     if (stack_a->size <= 3)
-        return (sort_three(stack_a, ops));
-    else{
-        pb(stack_a, stack_b, ops, 2);
+    {
+        sort_three(stack_a, ops);
+        return ;
     }
+    pb(stack_a, stack_b, ops, 2);
+}
+
+static void push_to_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+{
+    int target_idx;
+    
     while (stack_a->size > 3)
     {
-        int target_idx = find_target_index(stack_b, stack_a->head->value);
-        if (target_idx <= stack_b->size / 2)
-            rb(stack_b, ops, target_idx);
-        if (target_idx > stack_b->size / 2)
-            rrb(stack_b, ops, stack_b->size - target_idx);
-        
+        target_idx = find_target_index(stack_b, stack_a->head->value);
+        handle_ops(stack_b, ops, target_idx, rb, rrb);
         pb(stack_a, stack_b, ops, 1);
     }
-    if (stack_a->size <= 3)
-        res =  (sort_three(stack_a, ops));
+}
+
+static void push_to_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+{
+    int target_idx;
+
     while (stack_b->size > 0)
     {
-        int target_idx = find_target_index_stack_a(stack_a, stack_b->head->value);
-        if (target_idx <= stack_a->size / 2)
-            ra(stack_a, ops, target_idx);
-        if (target_idx > stack_a->size / 2)
-            rra(stack_a, ops, stack_a->size - target_idx);
-        
+        target_idx = find_target_index_stack_a(stack_a, stack_b->head->value);
+        handle_ops(stack_a, ops, target_idx, ra, rra);
         pa(stack_b, stack_a, ops, 1);
     }
-    int min_idx = find_smallest_value_stack_a(stack_a);
-    if (min_idx <= stack_a->size / 2)
-        ra(stack_a, ops, min_idx);
-    if (min_idx > stack_a->size / 2)
-        rra(stack_a, ops, stack_a->size - min_idx);
+}
+
+int insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+{
+    int min_idx;
+    
+    is_stack_a_size_3(stack_a, stack_b, ops);
+    push_to_b(stack_a, stack_b, ops);
+    sort_three(stack_a, ops);
+    push_to_a(stack_a, stack_b, ops);
+    min_idx = find_smallest_value_stack_a(stack_a);
+    handle_ops(stack_a, ops, min_idx, ra, rra);
     return (1);
 }
