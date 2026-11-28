@@ -12,14 +12,15 @@
 
 #include "./include/push_swap.h"
 
-int rev_rotation(s_stack *src)
+static int rev_rotation(t_stack *src)
 {
     if (!src || !src->head || src->size < 2)
         return (0);
     src->head = src->head->prev;
     return (1);
 }
-int rra(s_stack *stack_a, int nb_rev_rotation)
+
+int rra(t_stack *stack_a, int nb_rev_rotation)
 {
     int i = 0;
     int res = 0;
@@ -31,7 +32,7 @@ int rra(s_stack *stack_a, int nb_rev_rotation)
     }
     return (res);
 }
-int rrb(s_stack *stack_b, int nb_rev_rotation)
+int rrb(t_stack *stack_b, int nb_rev_rotation)
 {
     int i = 0;
     int res = 0;
@@ -43,7 +44,7 @@ int rrb(s_stack *stack_b, int nb_rev_rotation)
     }
     return (res);
 }
-int rrr(s_stack *stack_a, s_stack *stack_b, int nb_rev_rotation)
+int rrr(t_stack *stack_a, t_stack *stack_b, int nb_rev_rotation)
 {
     if (rra(stack_a, nb_rev_rotation) && rrb(stack_b, nb_rev_rotation))
     {

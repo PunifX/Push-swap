@@ -12,7 +12,7 @@
 
 #include "./include/push_swap.h"
 
-int rotate(t_stack *src)
+static int rotate(t_stack *src)
 {
     if (!src || !src->head || src->size < 2)
         return (0);
