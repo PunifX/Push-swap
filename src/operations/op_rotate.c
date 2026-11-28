@@ -19,7 +19,7 @@ static int rotate(t_stack *src)
     src->head = src->head->next;
     return (1);
 }
-int ra(t_stack *stack_a, int nb_rotate)
+int ra(t_stack *stack_a, t_ops *ops, int nb_rotate)
 {
     int i = 0;
     int res = 0;
@@ -27,12 +27,13 @@ int ra(t_stack *stack_a, int nb_rotate)
     {
         printf("ra\n");
         res = rotate(stack_a);
+        ops->ra++;
         i++;
     }
     return (res);
 }
 
-int rb(t_stack *stack_b, int nb_rotate)
+int rb(t_stack *stack_b, t_ops *ops, int nb_rotate)
 {
     int i = 0;
     int res = 0;
@@ -40,18 +41,26 @@ int rb(t_stack *stack_b, int nb_rotate)
     {
         printf("rb\n");
         res = rotate(stack_b);
+        ops->rb++;
         i++;
     }
     return (res);
 }
 
-int rr(t_stack *stack_a, t_stack *stack_b, int nb_rotate)
-{
 
-    if (ra(stack_a, nb_rotate) && rb(stack_b, nb_rotate))
+int rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rotate)
+{
+    int i = 0;
+    int res = 0;
+    while (i < nb_rotate)
     {
-        printf("rr\n");
-        return (1);
+        if (rotate(stack_a) && rotate(stack_b))
+        {
+            printf("rr\n");
+            ops->rr++;
+            res = 1;
+        }
+        i++;
     }
-    return (0);
+    return (res);
 }
