@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/28 11:51:53 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 13:25:24 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,21 @@ typedef struct s_stack
     t_node *head;
     int size;
 } t_stack;
+
+typedef struct s_ops
+{
+    int sa;
+    int sb;
+    int ss;
+    int pa;
+    int pb;
+    int ra;
+    int rb;
+    int rr;
+    int rra;
+    int rrb;
+    int rrr;
+} t_ops;
 
 int     ft_strcmp(char  *src,char   *dest);
 int     ft_atoi(char    *str);
