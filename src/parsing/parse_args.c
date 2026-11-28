@@ -6,11 +6,11 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:27:29 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/27 23:27:30 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:50:40 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "./include/push_swap.h"
 
 int error_handler()
 {
