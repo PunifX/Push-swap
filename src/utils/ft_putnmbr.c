@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putnmbr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 08:31:35 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/10 08:46:01 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:57:02 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "push_swap.h"
 
 static int	ft_put_nmbr(int number)
 {
