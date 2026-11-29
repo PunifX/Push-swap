@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/29 14:51:49 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/29 14:52:35 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,11 @@ int rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
 int ra(t_stack *stack_a, t_ops *ops, int nb_rotate);
 int rb(t_stack *stack_b, t_ops *ops, int nb_rotate);
 int rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rotate);
+int pa(t_stack *stack_b, t_stack *stack_a, t_ops *ops, int nb_pushs);
+int pb(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_pushs);
+int ss(t_stack *stack_a,t_stack *stack_b, t_ops *ops, int nb_swaps);
+int sb(t_stack *stack_b, t_ops *ops, int nb_swaps);
+int sa(t_stack *stack_a, t_ops *ops, int nb_swaps);
 int find_smallest_value_stack_a(t_stack *stack_a);
 int find_target_index_stack_a(t_stack *stack_a, int val);
 int find_target_index_stack_b(t_stack *stack_b, int val);
