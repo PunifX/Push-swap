@@ -6,13 +6,12 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/28 13:42:54 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/29 10:42:41 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
-#include "ft_printf.h"
 
 # include <limits.h>
 # include <stdarg.h>
@@ -47,15 +46,21 @@ typedef struct s_ops
     int rrr;
 } t_ops;
 
+typedef struct s_error
+{
+    int is_error;
+} t_error;
+
 int     ft_strcmp(char  *src,char   *dest);
 int     ft_atoi(char    *str);
 int is_valid_para(char *s);
 int has_duplicate(t_stack *stack_a, int value);
-int error_handler();
+int error_handler(t_error *error);
 int	ft_printf(const char *format, ...);
 int	ft_putchar(char Char);
 int	ft_putnmbr(long number, char Char);
 int	ft_putstr(char *String);
+size_t	ft_strlcpy(char *dest, const char *src, size_t size);
 float compute_disorder(t_stack *stack);
 int rra(t_stack *stack_a, t_ops *ops, int nb_rev_rotation);
 int rrb(t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
@@ -63,5 +68,12 @@ int rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
 int ra(t_stack *stack_a, t_ops *ops, int nb_rotate);
 int rb(t_stack *stack_b, t_ops *ops, int nb_rotate);
 int rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rotate);
-
+int find_smallest_value_stack_a(t_stack *stack_a);
+int find_target_index_stack_a(t_stack *stack_a, int val);
+int find_target_index_stack_b(t_stack *stack_b, int val);
+void sort_three(t_stack *stack_a, t_ops *ops);
+void insert_at_tail(t_stack *stack_a, t_node *node);
+t_node *create_node(int value);
+void insert_at_head(t_stack *stack_a, t_node *node);
+int insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 #endif
