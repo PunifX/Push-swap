@@ -6,11 +6,11 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:25:00 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 15:18:39 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/28 19:22:23 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./include/push_swap.h"
+#include "push_swap.h"
 
 
 static void handle_ops(t_stack *stack, t_ops *ops, int target_idx, 
@@ -38,7 +38,7 @@ static void push_to_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
     
     while (stack_a->size > 3)
     {
-        target_idx = find_target_index(stack_b, stack_a->head->value);
+        target_idx = find_target_index_stack_b(stack_b, stack_a->head->value);
         handle_ops(stack_b, ops, target_idx, rb, rrb);
         pb(stack_a, stack_b, ops, 1);
     }
