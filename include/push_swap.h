@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/29 10:42:41 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/29 14:51:49 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ typedef struct s_error
 } t_error;
 
 int     ft_strcmp(char  *src,char   *dest);
-int     ft_atoi(char    *str);
+int     ft_atoi(char    *str, t_error *error);
 int is_valid_para(char *s);
 int has_duplicate(t_stack *stack_a, int value);
 int error_handler(t_error *error);
