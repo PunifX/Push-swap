@@ -1,0 +1,28 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   insert_at_tail.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 18:29:28 by atatbat           #+#    #+#             */
+/*   Updated: 2026/11/29 09:47:17 by atatbat          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void insert_at_tail(t_stack *stack_a, t_node *node)
+{
+    t_node *last_node;
+
+    if (!node || !stack_a)
+        return ;
+
+    last_node = stack_a->head->prev;
+    node->prev = last_node;
+    last_node->next = node;
+    node->next = stack_a->head;
+    stack_a->head->prev = node;
+    stack_a->size++;
+}
