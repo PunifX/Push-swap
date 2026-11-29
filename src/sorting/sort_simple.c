@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:25:00 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 19:22:23 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/29 16:33:15 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,8 @@ int insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
     
     is_stack_a_size_3(stack_a, stack_b, ops);
     push_to_b(stack_a, stack_b, ops);
-    sort_three(stack_a, ops);
+    if (stack_a->size == 3)
+        sort_three(stack_a, ops);
     push_to_a(stack_a, stack_b, ops);
     min_idx = find_smallest_value_stack_a(stack_a);
     handle_ops(stack_a, ops, min_idx, ra, rra);
