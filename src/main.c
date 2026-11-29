@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/29 11:02:28 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/29 16:21:44 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ int main(int argc, char **argv)
     t_stack stack_a;
     t_stack stack_b;
     t_error error;
+    error.is_error = 0;
     stack_a.head = NULL;
     stack_a.size = 0;
     stack_b.head = NULL;
