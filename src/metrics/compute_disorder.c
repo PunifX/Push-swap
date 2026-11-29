@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./include/push_swap.h"
+#include "push_swap.h"
 
 float compute_disorder(t_stack *stack)
 {
@@ -21,7 +21,7 @@ float compute_disorder(t_stack *stack)
     int i = 0;
     if (!stack->head || stack->size < 2)
         return (0);
-    while (i < stack.size - 1)
+    while (i < stack->size - 1)
     {
         int j = i + 1;
         while (j < stack->size)
