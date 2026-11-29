@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 11:09:39 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/10 08:51:26 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:34:30 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "push_swap.h"
 
 static int	ft_checktype(const char *format, size_t index, va_list *args)
 {
@@ -23,8 +23,6 @@ static int	ft_checktype(const char *format, size_t index, va_list *args)
 		count = ft_putnmbr(va_arg(*args, long), format[index]);
 	if (format[index] == 's')
 		count = ft_putstr(va_arg(*args, char *));
-	if (format[index] == 'p' || format[index] == 'x' || format[index] == 'X')
-		count = ft_putnmbr_base(va_arg(*args, unsigned long), format[index]);
 	if (format[index] == '%')
 		count = ft_putchar('%');
 	return (count);
@@ -38,8 +36,7 @@ static int	ft_check(const char *format, size_t index)
 	if (format[index] == '%' && (format[next_index] == 'c'
 			|| format[next_index] == 'd' || format[next_index] == 'u'
 			|| format[next_index] == 'i' || format[next_index] == 's'
-			|| format[next_index] == 'p' || format[next_index] == 'x'
-			|| format[next_index] == 'X' || format[next_index] == '%'))
+			|| format[next_index] == '%'))
 		return (1);
 	return (0);
 }
