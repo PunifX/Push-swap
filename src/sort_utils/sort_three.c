@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:18:28 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 19:00:57 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/29 16:10:22 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,16 @@ void sort_three(t_stack *stack_a, t_ops *ops)
     int a;
     int b;
     int c;
+    int max;
     
     a = stack_a->head->value;
     b = stack_a->head->next->value;
     c = stack_a->head->prev->value;
+    max = max_value(a, b, c);
     if (a < b  && b < c)
         return ;
-    if (max_value(a, b, c) == a) ra(stack_a, ops, 1);
-    if (max_value(a, b, c) == b) rra(stack_a, ops, 1);
+    if (max == a) ra(stack_a, ops, 1);
+    if (max == b) rra(stack_a, ops, 1);
     if (stack_a->head->value > stack_a->head->next->value) sa(stack_a, ops, 1);
     return ;
 }
