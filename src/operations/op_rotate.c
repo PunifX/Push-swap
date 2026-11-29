@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./include/push_swap.h"
+#include "push_swap.h"
 
 static int rotate(t_stack *src)
 {
@@ -25,7 +25,7 @@ int ra(t_stack *stack_a, t_ops *ops, int nb_rotate)
     int res = 0;
     while (i < nb_rotate)
     {
-        printf("ra\n");
+        ft_printf("ra\n");
         res = rotate(stack_a);
         ops->ra++;
         i++;
@@ -39,7 +39,7 @@ int rb(t_stack *stack_b, t_ops *ops, int nb_rotate)
     int res = 0;
     while (i < nb_rotate)
     {
-        printf("rb\n");
+        ft_printf("rb\n");
         res = rotate(stack_b);
         ops->rb++;
         i++;
@@ -56,7 +56,7 @@ int rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rotate)
     {
         if (rotate(stack_a) && rotate(stack_b))
         {
-            printf("rr\n");
+            ft_printf("rr\n");
             ops->rr++;
             res = 1;
         }
