@@ -39,11 +39,10 @@ int main(int argc, char **argv)
     t_stack stack_a;
     t_stack stack_b;
     t_error error;
+    
     error.is_error = 0;
-    stack_a.head = NULL;
-    stack_a.size = 0;
-    stack_b.head = NULL;
-    stack_b.size = 0;
+    stack_setup(stack_a);
+    stack_setup(stack_b);
     t_node *node = NULL;
     while (i <=  argc - 1)
     {
