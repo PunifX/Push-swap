@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/30 09:26:00 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/30 16:19:24 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,11 +62,6 @@ int main(int argc, char **argv)
         if (error.is_error)
             return (-1);
         t_node *new_node = create_node(num);
-        if (has_duplicate(&stack_a, num))
-        {
-            ft_printf("has duplicate\n");
-            return (error_handler(&error));
-        }
         insert_at_tail(&stack_a , new_node);
         i++;
     }
