@@ -18,7 +18,14 @@ void insert_at_tail(t_stack *stack_a, t_node *node)
 
     if (!node || !stack_a)
         return ;
-
+    if (stack_a->size == 0)
+    {
+        node->next = node;
+        node->prev = node;
+        stack_a->head = node;
+        stack_a->size = 1;
+        return ;
+    }
     last_node = stack_a->head->prev;
     node->prev = last_node;
     last_node->next = node;
