@@ -31,21 +31,44 @@ void print_lst(t_stack *stack_a)
 
 int main(int argc, char **argv)
 {
-    if (argc == 1)
+    if (argc <= 1)
         return (0);
+    /*
+    #include <unistd.h>
+
+    int main(void)
+    {
+        char *argv[] = { NULL };   // empty argv -> argc will be 0
+        char *envp[] = { NULL };
+
+        execve("./push_swap", argv, envp);
+        return (1);                // only reached if execve failed
+    } someone could make the program fail if we dont check  == 0
+
+     cc test_argc0.c -o test_argc0
+        ./test_argc0
+    */   
+
     int i = 1;
     int num;
     t_ops ops;
     t_stack stack_a;
     t_stack stack_b;
     t_error error;
+    char    **pointer;
     
     error.is_error = 0;
     stack_setup(stack_a);
     stack_setup(stack_b);
     t_node *node = NULL;
+
     while (i <=  argc - 1)
     {
+        pointer = ft_split(argv[i], ' ');
+        if (!pointer)
+        {
+
+        }
         if (stack_a.size == 0)
         {
             num = ft_atoi(argv[i], &error);
@@ -67,6 +90,7 @@ int main(int argc, char **argv)
             return (error_handler(&error));
         }
         insert_at_tail(&stack_a , new_node);
+        freeing_memory(pointer);
         i++;
     }
     float disorder = compute_disorder(&stack_a);

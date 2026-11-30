@@ -52,6 +52,7 @@ typedef struct s_error
 }	t_error;
 
 void	stack_setup(t_stack *stack);
+void	freeing_memory(char **arr);
 void    stack_clear(t_stack *stack);
 int		ft_strcmp(char *src, char *dest);
 int		ft_atoi(char *str, t_error *error);
@@ -83,4 +84,6 @@ void	insert_at_tail(t_stack *stack_a, t_node *node);
 t_node	*create_node(int value);
 void	insert_at_head(t_stack *stack_a, t_node *node);
 int		insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+char	**ft_split(char const *s, char c);
+void	freeing_memory(char **arr);
 #endif
