@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:27:24 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 11:51:45 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/11/30 09:51:57 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int has_duplicate(t_stack *stack_a, int value)
     curr = stack_a->head;
     while (i < stack_a->size)
     {
-        if (stack_a->head->value == value)
+        if (curr->value == value)
             return (1);
         curr = curr->next;
         i++;
