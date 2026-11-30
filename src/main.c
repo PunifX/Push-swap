@@ -50,10 +50,12 @@ int main(int argc, char **argv)
     */   
 
     int i = 1;
+    int j = 0;
     int num;
     t_ops ops;
     t_stack stack_a;
     t_stack stack_b;
+    t_param *param;
     t_error error;
     char    **pointer;
     
@@ -61,35 +63,43 @@ int main(int argc, char **argv)
     stack_setup(stack_a);
     stack_setup(stack_b);
     t_node *node = NULL;
-
     while (i <=  argc - 1)
     {
         pointer = ft_split(argv[i], ' ');
         if (!pointer)
         {
-
+            stack_clear(stack_a);
+            printf("error");
+            return (-1);
         }
-        if (stack_a.size == 0)
+        j = 0;
+        while(pointer[j])
         {
+            if (ft_validate_param(pointer[j], param))
+                j++;
+            if (stack_a.size == 0)
+            {
+                num = ft_atoi(argv[i], &error);
+                if (error.is_error)
+                    return (-1);
+                node = create_node(num);
+                insert_at_head(&stack_a, node);
+                i++;
+            }
+            if (i > argc - 1)
+                break ;
             num = ft_atoi(argv[i], &error);
             if (error.is_error)
                 return (-1);
-            node = create_node(num);
-            insert_at_head(&stack_a, node);
-            i++;
+            t_node *new_node = create_node(num);
+            if (has_duplicate(&stack_a, num))
+            {
+                ft_printf("has duplicate\n");
+                return (error_handler(&error));
+            }
+            insert_at_tail(&stack_a , new_node);
+            j++;
         }
-        if (i > argc - 1)
-            break ;
-        num = ft_atoi(argv[i], &error);
-        if (error.is_error)
-            return (-1);
-        t_node *new_node = create_node(num);
-        if (has_duplicate(&stack_a, num))
-        {
-            ft_printf("has duplicate\n");
-            return (error_handler(&error));
-        }
-        insert_at_tail(&stack_a , new_node);
         freeing_memory(pointer);
         i++;
     }
@@ -98,5 +108,4 @@ int main(int argc, char **argv)
     insertion_sort(&stack_a, &stack_b, &ops);
     print_lst(&stack_a);
     return (0);
-
 }

@@ -1,18 +1,11 @@
-
 #include "../../include/push_swap.h"
 
-int     ft_strcmp(char  *src,char   *dest)
+int ft_strcmp(const char *string1, const char *string2)
 {
-    size_t  index;
-    
-    if(!src || !dest)
-        return  (-1);
-    index = 0;
-    while(src[index])
-    {
-        if(src[index] != dest[index])
-            return (-1);
-        index++;
-    }
-    return 1;
+    size_t  i;
+
+    i = 0;
+    while (string1[i] && string1[i] == string2[i])
+        i++;
+    return ((unsigned char)string1[i] - (unsigned char)string2[i]);
 }
