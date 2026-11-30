@@ -38,7 +38,7 @@ static int	word_size(char const *s, char c)
 	return (i);
 }
 
-static char	**freeing_memory(char **arr, int j)
+static char	**mem_free_fail(char **arr, int j)
 {
 	while (j > 0)
 	{
@@ -64,7 +64,7 @@ static char	**splitting(char const *s, char c, char **arr, int size)
 		len_words = word_size(s + i, c);
 		arr[j] = malloc((len_words + 1) * sizeof(char));
 		if (!arr[j])
-			return (freeing_memory(arr, j));
+			return (mem_free_fail(arr, j));
 		ft_strlcpy(arr[j], s + i, len_words + 1);
 		i += len_words;
 		j++;

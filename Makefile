@@ -1,7 +1,6 @@
 NAME    = push_swap
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -Iinclude
-
+CFLAGS  = -Wall -Wextra -Werror -Iinclude -g
 SRC     = src/main.c \
           src/metrics/compute_disorder.c \
           src/operations/op.swap.c \
@@ -18,6 +17,8 @@ SRC     = src/main.c \
           src/stack/create_node.c \
           src/stack/insert_at_head.c \
           src/stack/insert_at_tail.c \
+		  src/stack/stack_clear.c \
+          src/stack/stack_setup.c \
           src/utils/ft_atoi.c \
           src/utils/ft_printf.c \
           src/utils/ft_putchar.c \
@@ -25,7 +26,9 @@ SRC     = src/main.c \
           src/utils/ft_putstr.c \
           src/utils/ft_split.c \
           src/utils/ft_strcmp.c \
-          src/utils/ft_strlcpy.c
+          src/utils/ft_strlcpy.c \
+		  src/parsing/validate_parameter.c \
+		  src/utils/ft_clear_split.c
 
 OBJ     = $(SRC:.c=.o)
 
@@ -33,6 +36,7 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+	rm -rf $(OBJ)
 
 %.o: %.c include/push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -45,4 +49,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re gdb

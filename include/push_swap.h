@@ -17,6 +17,7 @@
 # include <stdarg.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdio.h>
 
 typedef struct s_node
 {
@@ -46,14 +47,14 @@ typedef struct s_ops
 	int	rrr;
 }	t_ops;
 
-typedef struct  s_param
+typedef struct s_param
 {
-    int simple;
-    int medium;
-    int complex;
-    int adaptive;
-    int bench;
-}   t_param
+	int	simple;
+	int	medium;
+	int	complex;
+	int	adaptive;
+	int	bench;
+} t_param;
 
 typedef struct s_error
 {
@@ -62,8 +63,8 @@ typedef struct s_error
 
 void	stack_setup(t_stack *stack);
 void	freeing_memory(char **arr);
-void    stack_clear(t_stack *stack);
-int		ft_strcmp(char *src, char *dest);
+void	stack_clear(t_stack *stack);
+int		ft_strcmp(const char *src,const char *dest);
 int		ft_atoi(char *str, t_error *error);
 int		is_valid_para(char *s);
 int		has_duplicate(t_stack *stack_a, int value);
@@ -94,7 +95,9 @@ t_node	*create_node(int value);
 void	insert_at_head(t_stack *stack_a, t_node *node);
 int		insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 char	**ft_split(char const *s, char c);
+
 void	freeing_memory(char **arr);
-int    ft_validate_param(char *content, t_param *param);
-void    init_param(t_param *param);
+int	    ft_validate_param(char *content, t_param *param);
+void	init_param(t_param *param);
+
 #endif
