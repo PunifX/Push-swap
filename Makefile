@@ -28,7 +28,9 @@ SRC     = src/main.c \
           src/utils/ft_strcmp.c \
           src/utils/ft_strlcpy.c \
 		  src/parsing/validate_parameter.c \
-		  src/utils/ft_clear_split.c
+		  src/utils/ft_clear_split.c \
+          src/sort_utils/rank_assignment.c \
+          src/sorting/sort_complex.c
 
 OBJ     = $(SRC:.c=.o)
 
