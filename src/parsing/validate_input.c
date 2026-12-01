@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:27:24 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/30 09:51:57 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:39:17 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int is_valid_para(char *s)
     return (0);
 }
 
-int has_duplicate(t_stack *stack_a, int value)
+int has_duplicate(t_stack *stack_a, t_error *error, int value)
 {
     int i;
     t_node *curr;
@@ -38,7 +38,9 @@ int has_duplicate(t_stack *stack_a, int value)
     while (i < stack_a->size)
     {
         if (curr->value == value)
-            return (1);
+            {
+                return (error_handler(error));
+            }
         curr = curr->next;
         i++;
     }

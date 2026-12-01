@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/01 17:21:02 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/01 23:45:10 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,13 @@ int main(int argc, char **argv)
     int i = 1;
     int j = 0;
     int num;
-    t_ops ops;
+    // t_ops ops;
     t_stack stack_a;
     t_stack stack_b;
     t_param param;
     t_error error;
+
+    stack_setup(&stack_a);
     char    **pointer;
     
     error.is_error = 0;
@@ -87,15 +89,13 @@ int main(int argc, char **argv)
             {
                 freeing_memory(pointer);
                 stack_clear(&stack_a);
-                printf("invalid input\n");
                 return (-1);
             }
             node = create_node(num);
-            if (has_duplicate(&stack_a, num))
+            if (has_duplicate(&stack_a, &error, num))
             {
                 freeing_memory(pointer);
                 stack_clear(&stack_a);
-                printf("has duplicate\n");
                 return (-1);
             }
             insert_at_tail(&stack_a ,node);
@@ -104,6 +104,26 @@ int main(int argc, char **argv)
         freeing_memory(pointer);
         i++;  
     }
+    float disorder = compute_disorder(&stack_a);
+    printf("disorder of stack a is : %f\n" , disorder);
+    // if (param.adaptive == 1)
+    //     printf("adaptive\n");
+    // else if (param.simple == 1)
+    // {
+    //     insertion_sort(&stack_a, &stack_b, &ops);
+    //     print_lst(&stack_a);
+    // }
+    // else if (param.medium == 1)
+    //     printf("medium\n");
+    // else if (param.complex == 1)
+    //     printf("complex\n");
+    // if (param.bench == 1)
+    //     printf("bench:\n test test\n");
+    // stack_clear(&stack_a);
+    // stack_clear(&stack_b);
+
+    merge_sort(&stack_a, stack_a.size, stack_a.head);
+    print_lst(&stack_a);
     if (!stack_a.head)
         return (0);
     if (param.adaptive == 1)
