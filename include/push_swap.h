@@ -6,7 +6,7 @@
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/01 10:49:51 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:15:49 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,5 +101,6 @@ void	freeing_memory(char **arr);
 int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+void    rank_assign(t_stack *stack_a);
 
 #endif

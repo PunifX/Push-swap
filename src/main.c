@@ -6,7 +6,7 @@
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/01 13:12:43 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:18:04 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,11 @@ void print_lst(t_stack *stack_a)
     ft_printf("stack size : %d\n" , stack_a->size);
     while (i < stack_a->size)
     {
-        ft_printf("lst data: %d\n" , curr->value);
+        ft_printf("lst data: %d\t,rank for radix:%d \n" , curr->value, curr->rank);
         curr = curr->next;
         i++;
     }
+    
 }
 
 int main(int argc, char **argv)
@@ -97,14 +98,13 @@ int main(int argc, char **argv)
                 return (-1);
             }
             insert_at_tail(&stack_a ,node);
-            printf("%s\n",pointer[j]);
             j++;
         }
         freeing_memory(pointer);
         i++;  
     }
     if (!stack_a.head)
-        return 0;
+        return (0);
     float disorder = compute_disorder(&stack_a);
     printf("disorder of stack a is : %f\n" , disorder);
     if (param.adaptive == 1)
@@ -118,9 +118,8 @@ int main(int argc, char **argv)
         printf("medium\n");
     else if (param.complex == 1)
     {
-        // radix_sort(&stack_a, &stack_b, &ops);
-        // print_lst(&stack_a);
-        printf("medium\n");
+        radix_sort(&stack_a, &stack_b, &ops);
+        print_lst(&stack_a);
     }
     if (param.bench == 1)
         printf("bench:\n test test\n");
