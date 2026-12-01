@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/30 09:26:00 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 13:12:43 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ int main(int argc, char **argv)
             return (-1);
         }
         j = 0;
+        printf("%s\n",pointer[j]);
         while(pointer[j])
         {
             if (ft_validate_param(pointer[j], &param))
@@ -100,8 +101,10 @@ int main(int argc, char **argv)
             j++;
         }
         freeing_memory(pointer);
-        i++;
+        i++;  
     }
+    if (!stack_a.head)
+        return 0;
     float disorder = compute_disorder(&stack_a);
     printf("disorder of stack a is : %f\n" , disorder);
     if (param.adaptive == 1)
@@ -114,7 +117,11 @@ int main(int argc, char **argv)
     else if (param.medium == 1)
         printf("medium\n");
     else if (param.complex == 1)
-        printf("complex\n");
+    {
+        // radix_sort(&stack_a, &stack_b, &ops);
+        // print_lst(&stack_a);
+        printf("medium\n");
+    }
     if (param.bench == 1)
         printf("bench:\n test test\n");
     stack_clear(&stack_a);

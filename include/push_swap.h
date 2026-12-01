@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/29 14:52:35 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:49:51 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_node
 	int				value;
 	struct s_node	*next;
 	struct s_node	*prev;
+	int rank;
 }	t_node;
 
 typedef struct s_stack
@@ -99,5 +100,6 @@ char	**ft_split(char const *s, char c);
 void	freeing_memory(char **arr);
 int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
+void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 
 #endif

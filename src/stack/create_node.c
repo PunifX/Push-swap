@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_node.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:09:01 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 19:12:48 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:51:37 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,6 @@ t_node *create_node(int value)
     node->value = value;
     node->next = node;
     node->prev = node;
+    node->rank = 0;
     return (node);
 }

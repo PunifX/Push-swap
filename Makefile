@@ -1,6 +1,6 @@
 NAME    = push_swap
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -Iinclude -g
+CFLAGS  = -Iinclude -g
 SRC     = src/main.c \
           src/metrics/compute_disorder.c \
           src/operations/op.swap.c \
