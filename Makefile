@@ -1,26 +1,52 @@
-NAME = push_swap
-SRC = ft_printf.c ft_putchar.c ft_putnmbr.c ft_putstr.c ft_putnmbr_base.c \
-	ft_push_swap.c ft_atoi.c ft_split.c ft_strcmp.c
-OBJS = $(SRC:.c=.o)
-AR = ar rcs
-CC = cc
-FLAGS = -Wall -Wextra -Werror
-MAIN = main.c
-OUT = a.out
+NAME    = push_swap
+CC      = cc
+CFLAGS  = -Wall -Wextra -Werror -Iinclude -g
+SRC     = src/main.c \
+          src/metrics/compute_disorder.c \
+          src/operations/op.swap.c \
+          src/operations/op_push.c \
+          src/operations/op_rev_rotate.c \
+          src/operations/op_rotate.c \
+          src/parsing/parse_args.c \
+          src/parsing/validate_input.c \
+          src/sort_utils/find_smallest_value_stack_a.c \
+          src/sort_utils/find_target_index_stack_a.c \
+          src/sort_utils/find_target_index_stack_b.c \
+          src/sort_utils/sort_three.c \
+          src/sorting/sort_simple.c \
+          src/stack/create_node.c \
+          src/stack/insert_at_head.c \
+          src/stack/insert_at_tail.c \
+		  src/stack/stack_clear.c \
+          src/stack/stack_setup.c \
+          src/utils/ft_atoi.c \
+          src/utils/ft_printf.c \
+          src/utils/ft_putchar.c \
+          src/utils/ft_putnmbr.c \
+          src/utils/ft_putstr.c \
+          src/utils/ft_split.c \
+          src/utils/ft_strcmp.c \
+          src/utils/ft_strlcpy.c \
+		  src/parsing/validate_parameter.c \
+		  src/utils/ft_clear_split.c
 
-all: $(OUT)
-	-./a.out
-	clean
-$(OUT) : $(NAME) $(MAIN)
-	$(CC) $(NAME) $(MAIN)
-$(NAME):$(OBJS)
-	$(AR) $(NAME) $(OBJS)
-%.o:%.c ft_printf.h push_swap.h
-	$(CC) $(FLAGS) -c $< -o $@
+OBJ     = $(SRC:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+	rm -rf $(OBJ)
+
+%.o: %.c include/push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
 clean:
-	rm -f $(OBJS)
-fclean:clean
-	rm -f $(NAME) $(OUT) 
-re:fclean all
+	rm -f $(OBJ)
 
-.PHONY:clean
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re gdb
