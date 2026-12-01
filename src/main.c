@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/01 23:45:10 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 23:57:07 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int main(int argc, char **argv)
     int i = 1;
     int j = 0;
     int num;
-    // t_ops ops;
+    t_ops ops;
     t_stack stack_a;
     t_stack stack_b;
     t_param param;
@@ -104,7 +104,7 @@ int main(int argc, char **argv)
         freeing_memory(pointer);
         i++;  
     }
-    float disorder = compute_disorder(&stack_a);
+    disorder = compute_disorder(&stack_a);
     printf("disorder of stack a is : %f\n" , disorder);
     // if (param.adaptive == 1)
     //     printf("adaptive\n");
