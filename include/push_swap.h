@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/30 16:17:10 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:39:30 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	stack_clear(t_stack *stack);
 int		ft_strcmp(const char *src,const char *dest);
 int		ft_atoi(char *str, t_error *error);
 int		is_valid_para(char *s);
-int		has_duplicate(t_stack *stack_a, int value);
+int		has_duplicate(t_stack *stack_a, t_error *error, int value);
 int		error_handler(t_error *error);
 int		ft_printf(const char *format, ...);
 int		ft_putchar(char Char);
@@ -95,9 +95,9 @@ t_node	*create_node(int value);
 void	insert_at_head(t_stack *stack_a, t_node *node);
 int		insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 char	**ft_split(char const *s, char c);
-
 void	freeing_memory(char **arr);
 int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
+t_node	*merge_sort(t_stack *stack_a, int len,  t_node *node);
 
 #endif
