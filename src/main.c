@@ -6,7 +6,7 @@
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/01 14:18:04 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:40:35 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,6 @@ int main(int argc, char **argv)
             return (-1);
         }
         j = 0;
-        printf("%s\n",pointer[j]);
         while(pointer[j])
         {
             if (ft_validate_param(pointer[j], &param))
@@ -105,21 +104,23 @@ int main(int argc, char **argv)
     }
     if (!stack_a.head)
         return (0);
-    float disorder = compute_disorder(&stack_a);
-    printf("disorder of stack a is : %f\n" , disorder);
     if (param.adaptive == 1)
+    {
+        float disorder = compute_disorder(&stack_a);
+        printf("disorder of stack a is : %f\n" , disorder);
         printf("adaptive\n");
+    }
     else if (param.simple == 1)
     {
         insertion_sort(&stack_a, &stack_b, &ops);
-        print_lst(&stack_a);
+        //print_lst(&stack_a);
     }
     else if (param.medium == 1)
         printf("medium\n");
     else if (param.complex == 1)
     {
         radix_sort(&stack_a, &stack_b, &ops);
-        print_lst(&stack_a);
+        //print_lst(&stack_a);
     }
     if (param.bench == 1)
         printf("bench:\n test test\n");
