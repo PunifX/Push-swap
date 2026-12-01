@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/01 16:39:30 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/01 23:44:26 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_node
 	int				value;
 	struct s_node	*next;
 	struct s_node	*prev;
+	int rank;
 }	t_node;
 
 typedef struct s_stack
@@ -99,5 +100,7 @@ void	freeing_memory(char **arr);
 int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
 t_node	*merge_sort(t_stack *stack_a, int len,  t_node *node);
+void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+void    rank_assign(t_stack *stack_a);
 
 #endif
