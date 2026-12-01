@@ -6,7 +6,7 @@
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/01 16:40:35 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:21:02 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ void print_lst(t_stack *stack_a)
 
 int main(int argc, char **argv)
 {
+    float disorder;
+    
     if (argc <= 1)
         return (0);
     /*
@@ -106,24 +108,43 @@ int main(int argc, char **argv)
         return (0);
     if (param.adaptive == 1)
     {
-        float disorder = compute_disorder(&stack_a);
-        printf("disorder of stack a is : %f\n" , disorder);
-        printf("adaptive\n");
+        disorder = compute_disorder(&stack_a);
+        if (param.bench == 1)
+        {
+            close(1);
+            if (disorder < 0.2)
+                insertion_sort(&stack_a, &stack_b, &ops);
+            if (disorder >= 0.2 && disorder < 0.5)
+                printf("medium\n");
+            else if (disorder >= 0.5)
+                insertion_sort(&stack_a, &stack_b, &ops);
+            dprintf(2,"[bench]: disorder: %.2f%%\n", disorder * 100);
+            if (disorder < 0.2)
+                dprintf(2,"[bench]: strategy: complex / O(n²)\n");
+            else if (disorder >= 0.2 && disorder < 0.5)
+                dprintf(2,"[bench]: strategy: complex / O(n√n)\n");
+            else if (disorder >= 0.5)
+                dprintf(2,"[bench]: strategy: complex / O(nlog(n))\n");
+            dprintf(2,"[bench]: total_ops:.. \n");
+            dprintf(2,"[bench]: sa:.. \n");
+            dprintf(2,"[bench]: ra:.. \n");
+        }
+        if (disorder < 0.2)
+            insertion_sort(&stack_a, &stack_b, &ops);
+        if (disorder >= 0.2 && disorder < 0.5)
+            printf("medium\n");
+        else if (disorder >= 0.5)
+            insertion_sort(&stack_a, &stack_b, &ops);
+        stack_clear(&stack_a);
+        stack_clear(&stack_b);
+        return 0;
     }
     else if (param.simple == 1)
-    {
         insertion_sort(&stack_a, &stack_b, &ops);
-        //print_lst(&stack_a);
-    }
     else if (param.medium == 1)
         printf("medium\n");
     else if (param.complex == 1)
-    {
         radix_sort(&stack_a, &stack_b, &ops);
-        //print_lst(&stack_a);
-    }
-    if (param.bench == 1)
-        printf("bench:\n test test\n");
     stack_clear(&stack_a);
     stack_clear(&stack_b);
     return (0);
