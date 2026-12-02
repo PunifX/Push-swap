@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/02 17:47:36 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:00:21 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int main(int argc, char **argv)
     t_stack stack_b;
     t_param param;
     t_error error;
-    t_rot rot;
+    // t_rot rot;
 
     stack_setup(&stack_a);
     char    **pointer;
@@ -104,6 +104,11 @@ int main(int argc, char **argv)
         }
         freeing_memory(pointer);
         i++;  
+    }
+    if (is_stack_sorted(&stack_a, &error))
+    {
+        stack_clear(&stack_a);
+        return (-1);
     }
     disorder = compute_disorder(&stack_a);
     printf("disorder of stack a is : %f\n" , disorder);
