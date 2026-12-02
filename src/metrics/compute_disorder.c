@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 float	compute_disorder(t_stack *stack)
 {
@@ -35,7 +35,8 @@ float	compute_disorder(t_stack *stack)
 			j++;
 		}
 		curr = curr->next;
-		next = curr->next;  //we needed this so the next node pointer resets to the actuall valid positions
+		next = curr->next;
+		//we needed this so the next node pointer resets to the actuall valid positions
 		i++;
 	}
 	return ((float) mistakes / (float) total_pairs);
