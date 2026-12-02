@@ -2,6 +2,14 @@
 
 int  main(int argc, char **argv)
 {
-    if (argc <= 1)
-        
+    int i;
+
+    i = 0;
+    if (argc <= 1)   //copies the same behavior of the checker
+        return 0;
+    while(argv[i])
+    {
+        i++;
+    }
+    return (1);
 }
