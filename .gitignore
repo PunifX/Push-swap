@@ -1,4 +1,6 @@
 .vscode
-push_swap
-t
-bonus
+/push_swap
+/checker
+/t
+*.o
+/*.txt
