@@ -13,20 +13,20 @@
 #include "../include/push_swap.h"
 #include <stdio.h>
 
-static  void	print_lst(t_stack *stack_a)
-{
-	int		i;
-	t_node	*curr;
+// static  void	print_lst(t_stack *stack_a)
+// {
+// 	int		i;
+// 	t_node	*curr;
 
-	i = 0;
-	curr = stack_a->head;
-	while (i < stack_a->size)
-	{
-		ft_printf("lst data: %d\t,rank for radix:%d \n", curr->value, curr->rank);
-		curr = curr->next;
-		i++;
-	}
-}
+// 	i = 0;
+// 	curr = stack_a->head;
+// 	while (i < stack_a->size)
+// 	{
+// 		ft_printf("lst data: %d\t,rank for radix:%d \n", curr->value, curr->rank);
+// 		curr = curr->next;
+// 		i++;
+// 	}
+// }
 /* static  void    ft_sort()
 {
 
@@ -53,6 +53,7 @@ int	main(int argc, char **argv)
 	int		i = 1;
 	int		j = 0;
 	int		num;
+    int     pct;
 	t_ops	ops;
 	t_stack	stack_a;
 	t_stack	stack_b;
@@ -124,9 +125,10 @@ int	main(int argc, char **argv)
 	
 	if (!stack_a.head)
 		return (0);
+    disorder = compute_disorder(&stack_a);
+    pct = (int)(disorder * 10000 + 0.5);   // 0.4217 -> 4217 ||  "[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10
 	if (param.bench)
 	{
-        disorder = compute_disorder(&stack_a);
         if (param.adaptive)
         {
             if (disorder < 0.2)
@@ -135,7 +137,7 @@ int	main(int argc, char **argv)
                 printf("medium\n");
             else if (disorder >= 0.5)
                 radix_sort(&stack_a, &stack_b, &ops);
-            ft_printf("[bench]: disorder: %d.%d\n", disorder * 100, 1);
+            ft_printf("[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10);
             if (disorder < 0.2)
                 ft_printf("[bench]: strategy: adaptive / O(n²)\n");
             else if (disorder >= 0.2 && disorder < 0.5)
@@ -144,51 +146,59 @@ int	main(int argc, char **argv)
                 ft_printf("[bench]: strategy: adaptive / O(nlog(n))\n");
             ft_printf("[bench]: total_ops: %d\n",(ops.pa + ops.pb + ops.ra + ops.rb + ops.rr +
                     ops.rra + ops.rrb + ops.rrr + ops.sa + ops.sb + ops.ss));
-            ft_printf("[bench]: sa:.. \n");
-            ft_printf("[bench]: ra:.. \n");  
+            ft_printf("[bench]: sa: %d sb: %d ss: %d pa: %d pb: %d \n",ops.sa,ops.sb,ops.ss,ops.pa,ops.pb);
+            ft_printf("[bench]: ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d \n",ops.ra,ops.rb,ops.rr,ops.rra,ops.rrb,ops.rrb,ops.rrr);  
         }
         else if(param.simple)
         {
             insertion_sort(&stack_a, &stack_b, &ops);
-            ft_printf("[bench]: disorder: %d.%d\n", disorder * 100, 1);
-            ft_printf("[bench]: strategy: simple /  O(n√n)\n");
+            ft_printf("[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10);
+            ft_printf("[bench]: strategy: simple /  O(n²)\n");
             ft_printf("[bench]: total_ops: %d\n",(ops.pa + ops.pb + ops.ra + ops.rb + ops.rr +
                     ops.rra + ops.rrb + ops.rrr + ops.sa + ops.sb + ops.ss));
-            ft_printf("[bench]: total_ops:.. \n");
-            ft_printf("[bench]: sa:.. \n");
-            ft_printf("[bench]: ra:.. \n");
+            ft_printf("[bench]: sa: %d sb: %d ss: %d pa: %d pb: %d \n",ops.sa,ops.sb,ops.ss,ops.pa,ops.pb);
+            ft_printf("[bench]: ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d \n",ops.ra,ops.rb,ops.rr,ops.rra,ops.rrb,ops.rrb,ops.rrr);
         }        
         else if(param.medium)
         {
             printf("medium\n");
-            ft_printf("[bench]: disorder: %d.%d\n", disorder * 100, 1);
+            ft_printf("[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10);
             ft_printf("[bench]: strategy: medium /  O(n√n)\n");
             ft_printf("[bench]: total_ops:.. \n");
-            ft_printf("[bench]: sa:.. \n");
-            ft_printf("[bench]: ra:.. \n");
+            ft_printf("[bench]: sa: %d sb: %d ss: %d pa: %d pb: %d \n",ops.sa,ops.sb,ops.ss,ops.pa,ops.pb);
+            ft_printf("[bench]: ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d \n",ops.ra,ops.rb,ops.rr,ops.rra,ops.rrb,ops.rrb,ops.rrr);
         }
         else if(param.complex)
         {
             radix_sort(&stack_a, &stack_b, &ops);
-            ft_printf("[bench]: disorder: %d.%d\n", disorder * 100, 1);
+            ft_printf("[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10);
             ft_printf("[bench]: strategy: complex / O(nlog(n))\n");
             ft_printf("[bench]: total_ops:.. \n");
-            ft_printf("[bench]: sa:.. \n");
-            ft_printf("[bench]: ra:.. \n");  
+            ft_printf("[bench]: sa: %d sb: %d ss: %d pa: %d pb: %d \n",ops.sa,ops.sb,ops.ss,ops.pa,ops.pb);
+            ft_printf("[bench]: ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d \n",ops.ra,ops.rb,ops.rr,ops.rra,ops.rrb,ops.rrb,ops.rrr);  
         }
 
     }
     else 
     {
-        if(param.simple)
+        if (param.adaptive)
+        {
+            if (disorder < 0.2)
+                insertion_sort(&stack_a, &stack_b, &ops);
+            if (disorder >= 0.2 && disorder < 0.5)
+                printf("medium\n");
+            else if (disorder >= 0.5)
+                radix_sort(&stack_a, &stack_b, &ops);
+        }
+        else if(param.simple)
             insertion_sort(&stack_a, &stack_b, &ops);
         else if(param.medium)
             printf("medium\n");
         else if(param.complex)
             radix_sort(&stack_a, &stack_b, &ops);
     }
-//print_lst(&stack_a);
-stack_clear(&stack_a);
-stack_clear(&stack_b);
-return (0);
+    //print_lst(&stack_a);
+    stack_clear(&stack_a);
+    stack_clear(&stack_b);
+    return (0);
 }
