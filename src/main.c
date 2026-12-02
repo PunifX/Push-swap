@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/02 19:00:21 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:06:28 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ int main(int argc, char **argv)
         freeing_memory(pointer);
         i++;  
     }
-    if (is_stack_sorted(&stack_a, &error))
+    if (is_stack_sorted(&stack_a))
     {
         stack_clear(&stack_a);
         return (-1);
