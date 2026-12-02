@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/01 23:44:26 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:13:42 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,13 @@ typedef struct s_error
 	int	is_error;
 }	t_error;
 
+typedef struct s_rot
+{
+	int	(*rotate)(t_stack *, t_ops *, int);
+	int	(*rev_rotate)(t_stack *, t_ops *, int);
+}	t_rot;
+
+
 void	stack_setup(t_stack *stack);
 void	freeing_memory(char **arr);
 void	stack_clear(t_stack *stack);
@@ -93,14 +100,18 @@ void	sort_three(t_stack *stack_a, t_ops *ops);
 void	insert_at_tail(t_stack *stack_a, t_node *node);
 t_node	*create_node(int value);
 void	insert_at_head(t_stack *stack_a, t_node *node);
-int		insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+int		insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops, t_rot *rot);
 char	**ft_split(char const *s, char c);
 void	freeing_memory(char **arr);
 int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
-t_node	*merge_sort(t_stack *stack_a, int len,  t_node *node);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 void    rank_assign(t_stack *stack_a);
 void	ops_setup(t_ops *ops);
+void sort_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
+void sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
+void merge_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
+void merge_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
+void merge_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 
 #endif
