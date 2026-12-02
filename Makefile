@@ -1,6 +1,9 @@
 NAME    = push_swap
+NAME_BONUS  = checker
+
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -Iinclude -g
+CFLAGS  = -Wall -Wextra -Werror 
+
 SRC     = src/main.c \
           src/metrics/compute_disorder.c \
           src/operations/op.swap.c \
@@ -30,25 +33,47 @@ SRC     = src/main.c \
 		  src/parsing/validate_parameter.c \
 		  src/utils/ft_clear_split.c \
           src/sort_utils/rank_assignment.c \
-          src/sorting/sort_complex.c
+          src/sorting/sort_complex.c \
+          src/sort_utils/merge_a.c \
+          src/sort_utils/merge_b.c \
+          src/sorting/sort_medium.c \
+          src/sort_utils/sort_a.c \
+          src/sort_utils/sort_b.c
 
+
+SRC_BONUS   = bonus/src/bonus.c \
+	      bonus/src/ft_printf.c \
+	      bonus/src/ft_putchar.c \
+	      bonus/src/ft_putnmbr.c \
+	      bonus/src/ft_putstr.c
+
+OBJ_BONUS = $(SRC_BONUS:.c=.o)
 OBJ     = $(SRC:.c=.o)
 
 all: $(NAME)
+
+bonus: $(NAME_BONUS)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 	rm -rf $(OBJ)
 
-%.o: %.c include/push_swap.h
+$(NAME_BONUS): $(OBJ_BONUS)
+	$(CC) $(CFLAGS) $(OBJ_BONUS) -o $(NAME_BONUS)
+	rm -rf $(OBJ_BONUS)
+
+$(OBJ): %.o: %.c include/push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_BONUS): %.o: %.c bonus/include/bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(OBJ_BONUS)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(NAME_BONUS)
 
-re: fclean all
+re: fclean all bonus clean
 
-.PHONY: all clean fclean re gdb
+.PHONY: clean

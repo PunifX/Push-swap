@@ -17,7 +17,6 @@
 # include <stdarg.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdio.h>
 
 typedef struct s_node
 {
@@ -108,9 +107,11 @@ int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 void    rank_assign(t_stack *stack_a);
+void	ops_setup(t_ops *ops);
 void sort_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
 void sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
 void merge_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
 void merge_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
 void merge_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+
 #endif

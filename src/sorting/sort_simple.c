@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 
 static void handle_ops(t_stack *stack, t_ops *ops, int target_idx, t_rot *rot)

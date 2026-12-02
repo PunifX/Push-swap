@@ -1,6 +1,6 @@
 #include "../../include/push_swap.h"
 
-static void set_param(t_param *param, int *flag)
+static void	set_param(t_param *param, int *flag)
 {
 	param->complex = 0;
 	param->medium = 0;

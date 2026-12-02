@@ -1,15 +1,14 @@
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 void    rank_assign(t_stack *stack_a)
 {
     t_node *copy;
-    t_node *head;
+    
     int i;
     int j;
     int rank;
 
     i = 0;
-    head = stack_a->head;
     while(i < stack_a->size)
     {
         j = 0;
