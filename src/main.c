@@ -76,7 +76,7 @@ int	main(int argc, char **argv)
 		if (!pointer)
 		{
 			stack_clear(&stack_a);
-			printf("error");
+			ft_printf("error");
 			return (-1);
 		}
 		j = 0;
@@ -107,18 +107,18 @@ int	main(int argc, char **argv)
 		i++;
 	}
 	// if (param.adaptive == 1)
-	//     printf("adaptive\n");
+	//     ft_printf("adaptive\n");
 	// else if (param.simple == 1)
 	// {
 	//     insertion_sort(&stack_a, &stack_b, &ops);
 	//     print_lst(&stack_a);
 	// }
 	// else if (param.medium == 1)
-	//     printf("medium\n");
+	//     ft_printf("medium\n");
 	// else if (param.complex == 1)
-	//     printf("complex\n");
+	//     ft_printf("complex\n");
 	// if (param.bench == 1)
-	//     printf("bench:\n test test\n");
+	//     ft_printf("bench:\n test test\n");
 	// stack_clear(&stack_a);
 	// stack_clear(&stack_b);
 	//merge_sort(&stack_a, stack_a.size, stack_a.head);
@@ -134,7 +134,7 @@ int	main(int argc, char **argv)
             if (disorder < 0.2)
                 insertion_sort(&stack_a, &stack_b, &ops);
             if (disorder >= 0.2 && disorder < 0.5)
-                printf("medium\n");
+                ft_printf("medium\n");
             else if (disorder >= 0.5)
                 radix_sort(&stack_a, &stack_b, &ops);
             ft_printf("[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10);
@@ -161,7 +161,7 @@ int	main(int argc, char **argv)
         }        
         else if(param.medium)
         {
-            printf("medium\n");
+            ft_printf("medium\n");
             ft_printf("[bench]: disorder: %d.%d%d%%\n""", pct / 100, (pct / 10) % 10, pct % 10);
             ft_printf("[bench]: strategy: medium /  O(n√n)\n");
             ft_printf("[bench]: total_ops:.. \n");
@@ -186,14 +186,14 @@ int	main(int argc, char **argv)
             if (disorder < 0.2)
                 insertion_sort(&stack_a, &stack_b, &ops);
             if (disorder >= 0.2 && disorder < 0.5)
-                printf("medium\n");
+                ft_printf("medium\n");
             else if (disorder >= 0.5)
                 radix_sort(&stack_a, &stack_b, &ops);
         }
         else if(param.simple)
             insertion_sort(&stack_a, &stack_b, &ops);
         else if(param.medium)
-            printf("medium\n");
+            ft_printf("medium\n");
         else if(param.complex)
             radix_sort(&stack_a, &stack_b, &ops);
     }

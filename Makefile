@@ -34,8 +34,12 @@ SRC     = src/main.c \
 		  src/utils/ft_clear_split.c \
           src/sort_utils/rank_assignment.c \
           src/sorting/sort_complex.c
-          
-SRC_BONUS   = bonus/src/bonus.c
+
+SRC_BONUS   = bonus/src/bonus.c \
+	      bonus\src\ft_printf.c \
+	      bonus\src\ft_putchar.c \
+	      bonus\src\ft_putnmbr.c \
+	      bonus\src\ft_putstr.c
 
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 OBJ     = $(SRC:.c=.o)
