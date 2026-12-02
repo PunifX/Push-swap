@@ -13,7 +13,7 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-t_node *merge(t_stack *stack_a, int left_len, int right_len, t_node *lefthead, t_node *righthead)
+void *merge(t_stack *stack_a, t_stack *stakc_b, int left_len, int right_len)
 {
     t_node *tmp;
     t_node *tail;
@@ -71,38 +71,41 @@ t_node *merge(t_stack *stack_a, int left_len, int right_len, t_node *lefthead, t
     return (stack_a->head);
 }
 
-t_node *find_middle(t_node *lst, int size)
-{
-    int i;
-    t_node *tmp;
-    
-    i = 0;
-    tmp = lst;
-    while (i < size / 2)
-    {
-        tmp = tmp->next;
-        i++;
-    }
-    return (tmp);
-}
-
-t_node *merge_sort(t_stack *stack_a, int size,  t_node *node)
+void *sort_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size)
 {
     int left_len;
     int right_len;
-    t_node *middle;
-    t_node *lefthead;
-    t_node *righthead;
-    t_node *tail;
-
+    int i;
     if (!stack_a || size < 2)
-        return (node);
-    tail = node->prev;
+        return ;
+    if (stack_a->size == 2)
+        sa(stack_a, ops, 1);
+    i = 0;
     left_len = (size / 2);
     right_len = size - left_len;
-    lefthead = node;
-    righthead = find_middle(node, size);
-    lefthead = merge_sort(stack_a, left_len ,lefthead);
-    righthead = merge_sort(stack_a, right_len, righthead);
-    return (merge(stack_a, left_len , right_len, lefthead, righthead));
+    while (i < left_len)
+        pb(stack_a, stack_b, ops);
+    
+    sort_a(stack_a, stack_b ,right_len);
+    sort_b(stack_a, stack_b ,left_len);
+    merge(stack_a, stack_b, left_len , right_len);
+}
+void *sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size)
+{
+    int a_len;
+    int b_len;
+    int i;
+    if (!stack_a || size < 2)
+        return ;
+    if (stack_a->size == 2)
+        sa(stack_a, ops, 1);
+    i = 0;
+    a_len = (size / 2);
+    b_len = size - a_len;
+    while (i < a_len)
+        pa(stack_b, stack_a, ops);
+    
+    sort_a(stack_a, stack_b ,a_len);
+    sort_b(stack_a, stack_b ,b_len);
+    merge(stack_a, stack_b, left_len , right_len);
 }
