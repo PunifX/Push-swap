@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/02 02:21:25 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:13:42 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ typedef struct s_rot
 
 void	stack_setup(t_stack *stack);
 void	freeing_memory(char **arr);
-int kajdkf
 void	stack_clear(t_stack *stack);
 int		ft_strcmp(const char *src,const char *dest);
 int		ft_atoi(char *str, t_error *error);
@@ -109,5 +108,9 @@ int	    ft_validate_param(char *content, t_param *param);
 void	init_param(t_param *param);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 void    rank_assign(t_stack *stack_a);
-
+void sort_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
+void sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
+void merge_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
+void merge_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
+void merge_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 #endif
