@@ -102,5 +102,6 @@ void	init_param(t_param *param);
 t_node	*merge_sort(t_stack *stack_a, int len,  t_node *node);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 void    rank_assign(t_stack *stack_a);
+void	ops_setup(t_ops *ops);
 
 #endif

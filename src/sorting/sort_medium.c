@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 #include <stdio.h>
 
 t_node *merge(t_stack *stack_a, int left_len, int right_len, t_node *lefthead, t_node *righthead)

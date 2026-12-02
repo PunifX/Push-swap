@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 void    stack_clear(t_stack *stack)
 {

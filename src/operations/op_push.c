@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 static int push(t_stack *src, t_stack *dst)
 {
