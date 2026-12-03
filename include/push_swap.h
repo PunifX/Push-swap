@@ -103,7 +103,6 @@ void	insert_at_tail(t_stack *stack_a, t_node *node);
 t_node	*create_node(int value);
 int		insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 char	**ft_split(char const *s, char c);
-void	freeing_memory(char **arr);
 int	    ft_validate_param(char *content, t_param *param);
 void	init_flags(t_param *param);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
