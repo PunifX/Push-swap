@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:26:21 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/29 10:55:00 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:03:48 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,32 +22,32 @@ static int  calculate_number(const char *s, int i, int count_minus, t_error *err
 		res = (res * 10) + (s[i] - '0');
 		i++;
 	}
-    if (res > INT_MAX || res < INT_MIN)
-        return (error_handler(error));
-    if (count_minus)
-		return (res * (-1));
+	if (count_minus)
+		res = res * (-1);
+	if (res > INT_MAX || res < INT_MIN)
+		return (error_handler(error));
 	return (res);
 }
 
 int ft_atoi(char *s, t_error *error)
 {
-    int i;
-    int sign;
-    int res;
+	int i;
+	int sign;
+	int res;
 
-    i = 0;
-    sign = 0;
-    res = 0;
-    if (is_valid_para(s))
-        return (error_handler(error));
-    while (s[i] == ' ' || (i >= 9 && i <= 13))
-        i++;
-    if (s[i] == '+' || s[i] == '-')
-    {
-        if (s[i] == '-')
-            sign = 1;
-        i++;
-    }
-    res = calculate_number(s, i, sign, error);
-    return (res);
+	i = 0;
+	sign = 0;
+	res = 0;
+	if (is_numbers_valid(s))
+		return (error_handler(error));
+	while (s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
+		i++;
+	if (s[i] == '+' || s[i] == '-')
+	{
+		if (s[i] == '-')
+			sign = 1;
+		i++;
+	}
+	res = calculate_number(s, i, sign, error);
+	return (res);
 }

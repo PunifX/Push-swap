@@ -2,7 +2,7 @@ NAME    = push_swap
 NAME_BONUS  = checker
 
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror 
+CFLAGS  = -Wall -Wextra -Werror
 
 SRC     = src/main.c \
           src/metrics/compute_disorder.c \
@@ -18,7 +18,6 @@ SRC     = src/main.c \
           src/sort_utils/sort_three.c \
           src/sorting/sort_simple.c \
           src/stack/create_node.c \
-          src/stack/insert_at_head.c \
           src/stack/insert_at_tail.c \
 		  src/stack/stack_clear.c \
           src/stack/stack_setup.c \
@@ -38,7 +37,14 @@ SRC     = src/main.c \
           src/sort_utils/merge_b.c \
           src/sorting/sort_medium.c \
           src/sort_utils/sort_a.c \
-          src/sort_utils/sort_b.c
+          src/sort_utils/sort_b.c \
+          src/init_struct/init_error.c \
+          src/init_struct/init_flags.c \
+          src/init_struct/init_ops.c \
+          src/main_utils/bench.c \
+          src/main_utils/parse_input.c \
+          src/main_utils/run_sort.c \
+          src/sort_utils/handle_ops.c \
 
 
 SRC_BONUS   = bonus/src/bonus.c \

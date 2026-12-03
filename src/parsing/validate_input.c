@@ -6,20 +6,23 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:27:24 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/02 19:16:12 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:03:19 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-int	is_valid_para(char *s)
+int	is_numbers_valid(char *s)
 {
-	int	i = 0;
-
+	int	i;
+	
+	i = 0;
 	if (s[i] == '\0')
 		return (1);
 	if (s[i] == '-' || s[i] == '+')
 		i++;
+	if (s[i] == '\0')
+		return (1);
 	while (s[i] != '\0')
 	{
 		if (!(s[i] >= '0' && s[i] <= '9'))
@@ -31,42 +34,42 @@ int	is_valid_para(char *s)
 
 int	has_duplicate(t_stack *stack_a, t_error *error, int value)
 {
-    int i;
-    t_node *curr;
-    
-    i = 0;
-    curr = stack_a->head;
-    while (i < stack_a->size)
-    {
-        if (curr->value == value)
-            {
-                return (error_handler(error));
-            }
-        curr = curr->next;
-        i++;
-    }
-    return (0);
+	int i;
+	t_node *curr;
+	
+	i = 0;
+	curr = stack_a->head;
+	while (i < stack_a->size)
+	{
+		if (curr->value == value)
+			{
+				return (error_handler(error));
+			}
+		curr = curr->next;
+		i++;
+	}
+	return (0);
 }
 
 int is_stack_sorted(t_stack *stack_a)
 {
-    int i;
-    long min;
-    t_node *curr;
+	int i;
+	long min;
+	t_node *curr;
 
-    if (!stack_a || stack_a->size <= 1)
-        return (0);
-    
-    i = 0;
-    min = LONG_MIN;
-    curr = stack_a->head;
-    while (i < stack_a->size && curr->value > min)
-    {
-        min = curr->value;
-        curr = curr->next;
-        i++;
-    }
-    if (i == stack_a->size)
-        return (1);
-    return (0);
+	if (!stack_a || stack_a->size <= 1)
+		return (0);
+	
+	i = 0;
+	min = LONG_MIN;
+	curr = stack_a->head;
+	while (i < stack_a->size && curr->value > min)
+	{
+		min = curr->value;
+		curr = curr->next;
+		i++;
+	}
+	if (i == stack_a->size)
+		return (1);
+	return (0);
 }
