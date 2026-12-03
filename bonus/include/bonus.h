@@ -24,8 +24,8 @@ typedef struct s_ops
 
 typedef struct s_node
 {
-	t_node	*next;
-	t_node	*previous;
+	struct s_node	*next;
+	struct s_node	*previous;
 	int		value;
 }	t_node;
 

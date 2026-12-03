@@ -41,7 +41,6 @@ SRC     = src/main.c \
           src/sort_utils/sort_b.c
 
 
-<<<<<<< HEAD
 SRC_BONUS   = bonus/bonus.c \
 	      bonus/src/ft_printf.c \
 	      bonus/src/ft_putchar.c \
@@ -49,13 +48,6 @@ SRC_BONUS   = bonus/bonus.c \
 	      bonus/src/ft_putstr.c \
           bonus/stack/stack_setup.c \
           bonus/stack/add_to_list.c \
-=======
-SRC_BONUS   = bonus/src/bonus.c \
-	      bonus/src/ft_printf.c \
-	      bonus/src/ft_putchar.c \
-	      bonus/src/ft_putnmbr.c \
-	      bonus/src/ft_putstr.c
->>>>>>> origin/main
 
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 OBJ     = $(SRC:.c=.o)
