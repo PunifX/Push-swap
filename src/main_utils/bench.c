@@ -20,13 +20,13 @@ static int total_ops(t_ops *ops)
 
 static char *sort_name(t_param *flag)
 {
+    if (flag->adaptive)
+        return ("adaptive");
     if (flag->simple)
         return ("simple");
     if (flag->medium)
         return ("medium");
-    if (flag->complex)
-        return ("complex");
-    return ("adaptive");
+    return ("complex");
 }
 
 static char *complexity(t_param *flag)
