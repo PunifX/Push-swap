@@ -47,7 +47,21 @@ SRC_BONUS   = bonus/bonus.c \
 	      bonus/src/ft_putnmbr.c \
 	      bonus/src/ft_putstr.c \
           bonus/stack/stack_setup.c \
-          bonus/stack/add_to_list.c \
+          bonus/stack/stack_clear.c \
+          bonus/sort/sort.c \
+          bonus/src/get_next_line.c \
+          bonus/src/get_next_line_utils.c \
+          bonus/stack/insert_at_tail.c \
+          bonus/stack/create_node.c \
+          bonus/metrics/compute_disorder.c \
+          bonus/src/ft_atoi.c \
+          bonus/src/ft_split.c \
+          bonus/src/ft_strlcpy.c \
+          bonus/parsing/parse_args.c \
+          bonus/parsing/validate_input.c \
+          bonus/parsing/validate_parameter.c \
+          bonus/src/ft_strcmp.c \
+          bonus/stack/ft_clear_split.c
 
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 OBJ     = $(SRC:.c=.o)

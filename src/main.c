@@ -174,7 +174,7 @@ int	main(int argc, char **argv)
             if (disorder < 0.2)
                 insertion_sort(&stack_a, &stack_b, &ops,&rot);
             if (disorder >= 0.2 && disorder < 0.5)
-                ft_printf("medium\n");
+                merge_sort(&stack_a, &stack_b, &ops);
             else if (disorder >= 0.5)
                 radix_sort(&stack_a, &stack_b, &ops);
         }

@@ -6,6 +6,14 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+#  define BUFFER_SIZE 5
+
+typedef struct s_list
+{
+	char			*content;
+	struct s_list	*next;
+}	t_list;
+
 typedef struct s_node
 {
 	int				value;
@@ -55,7 +63,7 @@ typedef struct s_rot
 	int	(*rev_rotate)(t_stack *, t_ops *, int);
 }	t_rot;
 
-void	stack_setup(t_stack *stack);
+void    ft_setup(t_stack *stack);
 void	freeing_memory(char **arr);
 void	stack_clear(t_stack *stack);
 int		ft_atoi(char *str, t_error *error);
@@ -80,8 +88,20 @@ int		sb(t_stack *stack_b, t_ops *ops, int nb_swaps);
 int		sa(t_stack *stack_a, t_ops *ops, int nb_swaps);
 t_node	*create_node(int value);
 char	**ft_split(char const *s, char c);
-int	    ft_validate_param(char *content, t_param *param);
+int	    ft_validate_param(char *content);
 void	init_param(t_param *param);
 void	ops_setup(t_ops *ops);
+char	*get_next_line(int fd);
+ssize_t	ft_strchr(char *content, char c);
+char	*ft_strdup(char *content, ssize_t n);
+void	ft_listadd(t_list **head, char *content);
+void	ft_lstclear(t_list **head);
+char	*ft_list_to_string(t_list *head);
+void	insert_at_tail(t_stack *stack_a, t_node *node);
+size_t	ft_strlcpy(char *dest, const char *src, size_t size);
+int is_stack_sorted(t_stack *stack_a);
+int ft_strcmp(const char *string1, const char *string2);
+
+
 
 #endif
