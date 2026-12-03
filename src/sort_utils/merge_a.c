@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:45:26 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/02 16:10:46 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/03 00:26:36 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 void merge_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len)
 {
      int total;
+     int fwd;
 
      total = a_len + b_len;
      while (b_len > 0)
@@ -31,5 +32,9 @@ void merge_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_le
             b_len--;
         }
      }
-     rra(stack_a, ops, total - a_len);     
+     fwd = a_len + stack_a->size - total;
+     if (fwd < total - a_len)
+        ra(stack_a, ops, fwd);
+    else
+        rra(stack_a, ops, total - a_len);     
 }
