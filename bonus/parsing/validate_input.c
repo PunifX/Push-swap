@@ -14,8 +14,9 @@
 
 int	is_valid_para(char *s)
 {
-	int	i = 0;
+	int	i;
 
+	i = 0;
 	if (s[i] == '\0')
 		return (1);
 	if (s[i] == '-' || s[i] == '+')
@@ -31,42 +32,41 @@ int	is_valid_para(char *s)
 
 int	has_duplicate(t_stack *stack_a, t_error *error, int value)
 {
-    int i;
-    t_node *curr;
-    
-    i = 0;
-    curr = stack_a->head;
-    while (i < stack_a->size)
-    {
-        if (curr->value == value)
-            {
-                return (error_handler(error));
-            }
-        curr = curr->next;
-        i++;
-    }
-    return (0);
+	int		i;
+	t_node	*curr;
+
+	i = 0;
+	curr = stack_a->head;
+	while (i < stack_a->size)
+	{
+		if (curr->value == value)
+		{
+			return (error_handler(error));
+		}
+		curr = curr->next;
+		i++;
+	}
+	return (0);
 }
 
-int is_stack_sorted(t_stack *stack_a)
+int	is_stack_sorted(t_stack *stack_a)
 {
-    int i;
-    long min;
-    t_node *curr;
+	int		i;
+	long	min;
+	t_node	*curr;
 
-    if (!stack_a || stack_a->size <= 1)
-        return (0);
-    
-    i = 0;
-    min = LONG_MIN;
-    curr = stack_a->head;
-    while (i < stack_a->size && curr->value > min)
-    {
-        min = curr->value;
-        curr = curr->next;
-        i++;
-    }
-    if (i == stack_a->size)
-        return (1);
-    return (0);
+	if (!stack_a || stack_a->size <= 1)
+		return (0);
+	i = 0;
+	min = LONG_MIN;
+	curr = stack_a->head;
+	while (i < stack_a->size && curr->value > min)
+	{
+		min = curr->value;
+		curr = curr->next;
+		i++;
+	}
+	if (i == stack_a->size)
+		return (1);
+	return (0);
 }

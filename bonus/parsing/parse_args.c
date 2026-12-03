@@ -12,9 +12,9 @@
 
 #include "../include/bonus.h"
 
-int error_handler(t_error *error)
+int	error_handler(t_error *error)
 {
-    write(2,"Error\n",6);
-    error->is_error = 1;
-    return (error->is_error);
+	write(2, "Error\n", 6);
+	error->is_error = 1;
+	return (error->is_error);
 }

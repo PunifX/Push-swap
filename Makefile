@@ -65,7 +65,8 @@ SRC_BONUS   = bonus/bonus.c \
           bonus/operations/op_push.c \
           bonus/operations/op_rev_rotate.c \
           bonus/operations/op_rotate.c \
-          bonus/operations/op.swap.c
+          bonus/operations/op.swap.c \
+          bonus/error/ft_clearall.c
 
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 OBJ     = $(SRC:.c=.o)

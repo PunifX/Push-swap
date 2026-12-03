@@ -12,24 +12,26 @@
 
 #include "../include/bonus.h"
 
-static int rev_rotation(t_stack *src)
+static int	rev_rotation(t_stack *src)
 {
-    if (!src || !src->head || src->size < 2)
-        return 0;
-    src->head = src->head->prev;
-    return 1;
-}
-void rra(t_stack *stack_a)
-{
-        rev_rotation(stack_a);
+	if (!src || !src->head || src->size < 2)
+		return (0);
+	src->head = src->head->prev;
+	return (1);
 }
 
-void rrb(t_stack *stack_b)
+void	rra(t_stack *stack_a)
 {
-        rev_rotation(stack_b);
+	rev_rotation(stack_a);
 }
-void rrr(t_stack *stack_a, t_stack *stack_b)
+
+void	rrb(t_stack *stack_b)
 {
-    if (rev_rotation(stack_a) && rev_rotation(stack_b))
-        return ;
+	rev_rotation(stack_b);
+}
+
+void	rrr(t_stack *stack_a, t_stack *stack_b)
+{
+	if (rev_rotation(stack_a) && rev_rotation(stack_b))
+		return ;
 }

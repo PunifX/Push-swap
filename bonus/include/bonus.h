@@ -101,6 +101,7 @@ void	insert_at_tail(t_stack *stack_a, t_node *node);
 size_t	ft_strlcpy(char *dest, const char *src, size_t size);
 int		is_stack_sorted(t_stack *stack_a);
 int		ft_strcmp(const char *string1, const char *string2);
-void	ft_sort(t_stack *stack_a, t_stack *stack_b, char *line);
+int		ft_sort(t_stack *stack_a, t_stack *stack_b, char *line);
+int		ft_clearall(char **pointer, t_stack *stack_a);
 
 #endif
