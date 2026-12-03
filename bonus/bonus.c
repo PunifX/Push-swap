@@ -36,8 +36,10 @@ int	main(int argc, char **argv)
 	while (i <= argc - 1)
 	{
 		pointer = ft_split(argv[i], ' ');
-		if (!pointer)
+		if (!pointer || !pointer[0])
 		{
+			if (pointer)
+				freeing_memory(pointer);
 			stack_clear(&stack_a);
 			write(2,"Error\n",6);
 			return (-1);
@@ -61,13 +63,13 @@ int	main(int argc, char **argv)
 				stack_clear(&stack_a);
 				return (-1);
 			}
-			node = create_node(num);
 			if (has_duplicate(&stack_a, &error, num))
 			{
 				freeing_memory(pointer);
 				stack_clear(&stack_a);
 				return (-1);
 			}
+			node = create_node(num);
 			insert_at_tail(&stack_a, node);
 			j++;
 		}
@@ -78,9 +80,17 @@ int	main(int argc, char **argv)
 		return (0);
     while((line = get_next_line(0)))
     {
-		ft_sort(&stack_a,&stack_b,line);
+		if (!ft_sort(&stack_a,&stack_b,line))
+		{
+			free(line); 
+			stack_clear(stack_a);
+			stack_clear(stack_b);
+			write(2, "Error\n", 6);
+			return (1);
+		}
 		free(line); 
     }
+	free(line);
 	disorder = compute_disorder(&stack_a);
 	//ft_printf("%d\n",(int)disorder);
 	//ft_printf("%d\n",(int)stack_b.size);

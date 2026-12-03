@@ -12,20 +12,20 @@
 
 #include "../include/push_swap.h"
 
-static  void	print_lst(t_stack *stack_a)
-{
-	int		i;
-	t_node	*curr;
+// static  void	print_lst(t_stack *stack_a)
+// {
+// 	int		i;
+// 	t_node	*curr;
 
-	i = 0;
-	curr = stack_a->head;
-	while (i < stack_a->size)
-	{
-		ft_printf("lst data: %d\t,rank for radix:%d \n", curr->value, curr->rank);
-		curr = curr->next;
-		i++;
-	}
-}
+// 	i = 0;
+// 	curr = stack_a->head;
+// 	while (i < stack_a->size)
+// 	{
+// 		ft_printf("lst data: %d\t,rank for radix:%d \n", curr->value, curr->rank);
+// 		curr = curr->next;
+// 		i++;
+// 	}
+// }
 /* static  void    ft_sort()
 {
     int i;
@@ -185,7 +185,7 @@ int	main(int argc, char **argv)
         else if(param.complex)
             radix_sort(&stack_a, &stack_b, &ops);
     }
-    print_lst(&stack_a);
+    //print_lst(&stack_a);
     stack_clear(&stack_a);
     stack_clear(&stack_b);
     return (0);
