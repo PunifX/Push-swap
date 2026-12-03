@@ -6,7 +6,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-#  define BUFFER_SIZE 5
+# define BUFFER_SIZE 5
 
 typedef struct s_list
 {
@@ -19,7 +19,7 @@ typedef struct s_node
 	int				value;
 	struct s_node	*next;
 	struct s_node	*prev;
-	int rank;
+	int				rank;
 }	t_node;
 
 typedef struct s_stack
@@ -50,7 +50,7 @@ typedef struct s_param
 	int	complex;
 	int	adaptive;
 	int	bench;
-} t_param;
+}	t_param;
 
 typedef struct s_error
 {
@@ -63,7 +63,7 @@ typedef struct s_rot
 	int	(*rev_rotate)(t_stack *, t_ops *, int);
 }	t_rot;
 
-void    ft_setup(t_stack *stack);
+void	ft_setup(t_stack *stack);
 void	freeing_memory(char **arr);
 void	stack_clear(t_stack *stack);
 int		ft_atoi(char *str, t_error *error);
@@ -75,20 +75,20 @@ int		ft_putchar(char Char);
 int		ft_putnmbr(long number, char Char);
 int		ft_putstr(char *String);
 float	compute_disorder(t_stack *stack);
-int		rra(t_stack *stack_a, t_ops *ops, int nb_rev_rotation);
-int		rrb(t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
-int		rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rev_rotation);
-int		ra(t_stack *stack_a, t_ops *ops, int nb_rotate);
-int		rb(t_stack *stack_b, t_ops *ops, int nb_rotate);
-int		rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rotate);
-int		pa(t_stack *stack_b, t_stack *stack_a, t_ops *ops, int nb_pushs);
-int		pb(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_pushs);
-int		ss(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_swaps);
-int		sb(t_stack *stack_b, t_ops *ops, int nb_swaps);
-int		sa(t_stack *stack_a, t_ops *ops, int nb_swaps);
+void	rra(t_stack *stack_a);
+void	rrb(t_stack *stack_b);
+void	rrr(t_stack *stack_a, t_stack *stack_b);
+void	ra(t_stack *stack_a);
+void	rb(t_stack *stack_b);
+void	rr(t_stack *stack_a, t_stack *stack_b);
+void	pa(t_stack *stack_b, t_stack *stack_a);
+void	pb(t_stack *stack_a, t_stack *stack_b);
+void	ss(t_stack *stack_a, t_stack *stack_b);
+void	sb(t_stack *stack_b);
+void	sa(t_stack *stack_a);
 t_node	*create_node(int value);
 char	**ft_split(char const *s, char c);
-int	    ft_validate_param(char *content);
+int		ft_validate_param(char *content);
 void	init_param(t_param *param);
 void	ops_setup(t_ops *ops);
 char	*get_next_line(int fd);
@@ -99,9 +99,8 @@ void	ft_lstclear(t_list **head);
 char	*ft_list_to_string(t_list *head);
 void	insert_at_tail(t_stack *stack_a, t_node *node);
 size_t	ft_strlcpy(char *dest, const char *src, size_t size);
-int is_stack_sorted(t_stack *stack_a);
-int ft_strcmp(const char *string1, const char *string2);
-
-
+int		is_stack_sorted(t_stack *stack_a);
+int		ft_strcmp(const char *string1, const char *string2);
+void	ft_sort(t_stack *stack_a, t_stack *stack_b, char *line);
 
 #endif

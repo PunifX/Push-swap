@@ -48,7 +48,6 @@ SRC_BONUS   = bonus/bonus.c \
 	      bonus/src/ft_putstr.c \
           bonus/stack/stack_setup.c \
           bonus/stack/stack_clear.c \
-          bonus/sort/sort.c \
           bonus/src/get_next_line.c \
           bonus/src/get_next_line_utils.c \
           bonus/stack/insert_at_tail.c \
@@ -61,7 +60,12 @@ SRC_BONUS   = bonus/bonus.c \
           bonus/parsing/validate_input.c \
           bonus/parsing/validate_parameter.c \
           bonus/src/ft_strcmp.c \
-          bonus/stack/ft_clear_split.c
+          bonus/stack/ft_clear_split.c \
+          bonus/sort/sort.c \
+          bonus/operations/op_push.c \
+          bonus/operations/op_rev_rotate.c \
+          bonus/operations/op_rotate.c \
+          bonus/operations/op.swap.c
 
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 OBJ     = $(SRC:.c=.o)

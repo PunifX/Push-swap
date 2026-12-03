@@ -14,7 +14,7 @@
 
 int error_handler(t_error *error)
 {
-    ft_printf("Error\n");
+    write(2,"Error\n",6);
     error->is_error = 1;
     return (error->is_error);
 }

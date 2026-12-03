@@ -1,19 +1,19 @@
 #include "include/bonus.h"
-static  void	print_lst(t_stack *stack_a)
-{
-	int		i;
-	t_node	*curr;
+// static  void	print_lst(t_stack *stack_a)
+// {
+// 	int		i;
+// 	t_node	*curr;
 
-	i = 0;
-	curr = stack_a->head;
-	while (i < stack_a->size)
-	{
-		ft_printf("lst data: %d\t,rank for radix:%d \n", curr->value, curr->rank);
-		curr = curr->next;
-		i++;
-	}
-	return ;
-}
+// 	i = 0;
+// 	curr = stack_a->head;
+// 	while (i < stack_a->size)
+// 	{
+// 		ft_printf("lst data: %d\t,rank for radix:%d \n", curr->value, curr->rank);
+// 		curr = curr->next;
+// 		i++;
+// 	}
+// 	return ;
+// }
 
 int	main(int argc, char **argv)
 {
@@ -39,7 +39,7 @@ int	main(int argc, char **argv)
 		if (!pointer)
 		{
 			stack_clear(&stack_a);
-			write(2,"Error",5);
+			write(2,"Error\n",6);
 			return (-1);
 		}
 		j = 0;
@@ -49,7 +49,7 @@ int	main(int argc, char **argv)
 			{
                 freeing_memory(pointer);
 				stack_clear(&stack_a);
-                write(2,"Error",5);
+                write(2,"Error\n",6);
 				return (-1);    
             }
 			if (!pointer[j])
@@ -59,7 +59,6 @@ int	main(int argc, char **argv)
 			{
 				freeing_memory(pointer);
 				stack_clear(&stack_a);
-                write(2,"Error",5);
 				return (-1);
 			}
 			node = create_node(num);
@@ -77,16 +76,19 @@ int	main(int argc, char **argv)
 	}
 	if (!stack_a.head)
 		return (0);
-    disorder = compute_disorder(&stack_a);
-    if (disorder < 0)
-        return 0;
-    int     b= 0;
-    while((line = get_next_line(1)))
+    while((line = get_next_line(0)))
     {
-        ft_printf("%s:%d\n",line,b);
-        b++;
+		ft_sort(&stack_a,&stack_b,line);
+		free(line); 
     }
-    print_lst(&stack_a);
+	disorder = compute_disorder(&stack_a);
+	//ft_printf("%d\n",(int)disorder);
+	//ft_printf("%d\n",(int)stack_b.size);
+	if (disorder == 0 && !stack_b.size)
+		ft_printf("OK\n");
+	else
+		ft_printf("KO\n");
+    //print_lst(&stack_a);
     stack_clear(&stack_a);
     stack_clear(&stack_b);
     return (0);
