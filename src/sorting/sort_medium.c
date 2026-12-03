@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "push_swap.h"
 
 void merge_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
 {

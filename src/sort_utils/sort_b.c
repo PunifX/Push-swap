@@ -6,11 +6,25 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:32:38 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/02 16:20:13 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/03 01:47:22 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
+
+static void sort_top3_b(t_stack *stack_b, t_ops *ops)
+{
+    if (stack_b->head->value > stack_b->head->next->value)
+        sb(stack_b, ops, 1);
+    if (stack_b->head->next->value > stack_b->head->next->next->value)
+    {
+        rb(stack_b, ops, 1);
+        sa(stack_b, ops, 1);
+        rrb(stack_b, ops, 1);
+    }
+    if (stack_b->head->value > stack_b->head->next->value)
+        sb(stack_b, ops, 1);
+}
 
 void sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size)
 {
@@ -25,9 +39,13 @@ void sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size)
             sb(stack_b, ops, 1);
         return ;
     }
-
+    if (size == 3)
+    {
+        sort_top3_b(stack_b, ops);
+        return ;
+    }
     i = 0;
-    a_len = (size / 2);
+    a_len = (size / 3);
     b_len = size - a_len;
     while (i < a_len)
     {
