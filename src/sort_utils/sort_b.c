@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:32:38 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/03 01:47:22 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 11:25:43 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void sort_top3_b(t_stack *stack_b, t_ops *ops)
     if (stack_b->head->next->value > stack_b->head->next->next->value)
     {
         rb(stack_b, ops, 1);
-        sa(stack_b, ops, 1);
+        sb(stack_b, ops, 1);
         rrb(stack_b, ops, 1);
     }
     if (stack_b->head->value > stack_b->head->next->value)
