@@ -6,19 +6,19 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:22:23 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/04 15:26:19 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:35:49 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../../../include/push_swap.h"
 
 int find_target_index_stack_a(t_stack *stack_a, int val)
 {
     int i = 0;
     int target_idx = -1;
-    int best_largest = LONG_MAX;
+    long best_largest = LONG_MAX;
     int a_min_idx = 0;
-    int a_min_val = LONG_MAX;
+    long a_min_val = LONG_MAX;
     t_node *curr = stack_a->head;
     while (i < stack_a->size)
     {

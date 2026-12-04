@@ -6,11 +6,11 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:49:53 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/04 11:26:41 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:34:46 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../../../include/push_swap.h"
 
 void merge_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len)
 {

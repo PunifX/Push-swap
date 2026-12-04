@@ -6,11 +6,11 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:32:50 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/04 12:08:28 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:34:50 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../../../include/push_swap.h"
 
 static void sort_top3_a(t_stack *stack_a, t_ops *ops)
 {

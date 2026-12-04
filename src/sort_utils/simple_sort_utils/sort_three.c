@@ -6,11 +6,11 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:18:28 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/29 16:10:22 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:34:40 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../../../include/push_swap.h"
 
 static int max_value(int a, int b, int c)
 {
