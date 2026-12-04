@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:32:50 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/03 01:44:17 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 12:08:28 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,15 @@ void sort_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size)
     }
 
     i = 0;
-    a_len = (size / 3);
-    b_len = size - a_len;
-    while (i < a_len)
+    b_len = (size / 3); // pushed to stack b
+    a_len = size - b_len; // stays in stack a
+    while (i < b_len)
     {
         pb(stack_a, stack_b, ops, 1);
         i++;
     }
     
-    sort_a(stack_a, stack_b ,ops, b_len);
-    sort_b(stack_a, stack_b ,ops, a_len);
-    merge_a(stack_a, stack_b, ops, b_len , a_len);
+    sort_a(stack_a, stack_b ,ops, a_len);
+    sort_b(stack_a, stack_b ,ops, b_len);
+    merge_a(stack_a, stack_b, ops, a_len , b_len);
 }
