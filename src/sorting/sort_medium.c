@@ -10,9 +10,32 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
+#include <stdio.h>
 
-void merge_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+static root_of_stack_size(int size)
 {
-    sort_a(stack_a, stack_b, ops, stack_a->size);
+    int root_n;
+
+    root_n = 0;
+    while (root_n <= n / 2)
+    {
+        if (root_n * root_n == n)
+            return (root_n);
+        root_n++;
+    }
+    return (0);
+}
+
+int chunk_based(t_data *data)
+{
+    root_of_stack_size(data->stack_a.size);
+}
+
+int main (void)
+{
+    t_data data;
+    int res = chunk_based(81);
+    printf("size : %d || root of size : %d\n" , 100, res);
+    return (0);
 }

@@ -1,4 +1,4 @@
-#include "../../include/push_swap.h"
+#include "../../../include/push_swap.h"
 
 void    rank_assign(t_stack *stack_a)
 {

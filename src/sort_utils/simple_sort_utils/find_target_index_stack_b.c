@@ -1,41 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   find_target_index_stack_a.c                        :+:      :+:    :+:   */
+/*   find_target_index_stack_b.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 15:22:23 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 19:12:31 by atatbat          ###   ########.fr       */
+/*   Created: 2026/11/28 14:16:08 by atatbat           #+#    #+#             */
+/*   Updated: 2026/12/04 15:35:59 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../../../include/push_swap.h"
 
-int find_target_index_stack_a(t_stack *stack_a, int val)
+int find_target_index_stack_b(t_stack *stack_b, int val)
 {
     int i = 0;
     int target_idx = -1;
-    int best_largest = INT_MAX;
-    int a_min_idx = 0;
-    int a_min_val = INT_MAX;
-    t_node *curr = stack_a->head;
-    while (i < stack_a->size)
+    long best_smaller = LONG_MIN;
+    int b_max_idx = 0;
+    long b_max_val = LONG_MIN;
+    t_node *curr = stack_b->head;
+    while (i < stack_b->size)
     {
-        if (curr->value < a_min_val)
+        if (curr->value > b_max_val)
         {
-            a_min_val = curr->value;
-            a_min_idx = i;
+            b_max_val = curr->value;
+            b_max_idx = i;
         }
-        if (curr->value > val && curr->value < best_largest)
+        if (curr->value < val && curr->value > best_smaller)
         {
-            best_largest = curr->value;
+            best_smaller = curr->value;
             target_idx = i;
         }
         curr = curr->next;
         i++;
     }
     if (target_idx == -1)
-        return (a_min_idx);
+        return (b_max_idx);
     return (target_idx);
 }
