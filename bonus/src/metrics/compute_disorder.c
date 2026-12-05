@@ -12,23 +12,24 @@
 
 #include "../../include/bonus.h"
 
-static	float	loop_compute(t_stack *stack, int total_pairs, t_node *curr
-	, int mistakes)
+static float calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 {
-	int		i;
-	int		j;
-	t_node	*next;
+	int i;
+	int j;
+	int mistakes;
+	int total_pairs;
 
 	i = 0;
-	next = curr->next;
+	mistakes = 0;
+	total_pairs = 0;
 	while (i < stack->size - 1)
 	{
 		j = i + 1;
 		while (j < stack->size)
 		{
-			total_pairs++;
+			total_pairs += 1;
 			if (curr->value > next->value)
-				mistakes++;
+				mistakes += 1;
 			next = next->next;
 			j++;
 		}
@@ -41,14 +42,12 @@ static	float	loop_compute(t_stack *stack, int total_pairs, t_node *curr
 
 float	compute_disorder(t_stack *stack)
 {
-	int		mistakes;
-	int		total_pairs;
-	t_node	*curr;
+	t_node *curr;;
+	t_node *next;
 
 	curr = stack->head;
-	total_pairs = 0;
-	mistakes = 0;
+	next = curr->next;
 	if (!stack->head || stack->size < 2)
 		return (0);
-	return ((float) loop_compute(stack, total_pairs, curr, mistakes));
+	return (calculating_disorder(stack, curr, next));
 }
