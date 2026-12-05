@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/03 20:44:44 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/04 22:11:13 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,11 +108,6 @@ void	init_flags(t_param *param);
 void    radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 void    rank_assign(t_stack *stack_a);
 void	ops_setup(t_ops *ops);
-void sort_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
-void sort_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int size);
-void merge_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
-void merge_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int a_len, int b_len);
-void merge_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 int is_stack_sorted(t_stack *stack_a);
 void handle_ops_a(t_stack *stack_a, t_ops *ops, int target_idx);
 void handle_ops_b(t_stack *stack_b, t_ops *ops, int target_idx);
@@ -121,4 +116,5 @@ void run_sort(t_data *data);
 void run_sort_adaptive(t_data *data, float disorder);
 int parse_input(t_data *data, int argc, char **argv);
 void print_bench(t_data *data, float disorder);
+void chunk_based(t_data *data);
 #endif
