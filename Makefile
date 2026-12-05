@@ -33,11 +33,7 @@ SRC     = src/main.c \
 		  src/utils/ft_clear_split.c \
           src/sort_utils/complex_sort_utils/rank_assignment.c \
           src/sorting/sort_complex.c \
-          src/sort_utils/medium_sort_utils/merge_a.c \
-          src/sort_utils/medium_sort_utils/merge_b.c \
           src/sorting/sort_medium.c \
-          src/sort_utils/medium_sort_utils/sort_a.c \
-          src/sort_utils/medium_sort_utils/sort_b.c \
           src/init_struct/init_error.c \
           src/init_struct/init_flags.c \
           src/init_struct/init_ops.c \
