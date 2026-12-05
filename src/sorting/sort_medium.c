@@ -13,29 +13,63 @@
 #include "../../include/push_swap.h"
 #include <stdio.h>
 
-static root_of_stack_size(int size)
+static int root_of_stack_size(int size)
 {
     int root_n;
 
     root_n = 0;
-    while (root_n <= n / 2)
-    {
-        if (root_n * root_n == n)
-            return (root_n);
+    while (root_n * root_n < size)
         root_n++;
+    return (root_n);
+}
+
+void  chunk_based(t_data *data)
+{
+    int root_n;
+    int i;
+    int size;
+
+    if (data->stack_a.size == 3)
+    {
+        sort_three(&data->stack_a, &data->ops);
+        return ;
     }
-    return (0);
-}
 
-int chunk_based(t_data *data)
-{
-    root_of_stack_size(data->stack_a.size);
-}
-
-int main (void)
-{
-    t_data data;
-    int res = chunk_based(81);
-    printf("size : %d || root of size : %d\n" , 100, res);
-    return (0);
+    i = 0;
+    root_n = root_of_stack_size(data->stack_a.size);
+    size = data->stack_a.size;
+    rank_assign(&data->stack_a);
+    while (i < size - 3)
+    {
+        if (data->stack_a.head->rank <= root_n + i && data->stack_a.head->rank < size - 3)
+        {
+            pb(&data->stack_a, &data->stack_b, &data->ops, 1);
+            if (data->stack_b.head->rank < i)
+                rb(&data->stack_b, &data->ops, 1);
+            i++;
+        }
+        else
+            ra(&data->stack_a, &data->ops, 1);
+    }
+    sort_three(&data->stack_a, &data->ops);
+    i = 0;
+    int pos;
+    int target = size - 4; // 4
+    t_node *curr;
+    while (data->stack_b.size > 0)
+    {
+        pos = 0;
+        curr = data->stack_b.head;
+        while (curr->rank != target && pos < data->stack_b.size)
+        {
+            pos++;
+            curr = curr->next;
+        }
+        if (pos <= data->stack_b.size / 2)
+            rb(&data->stack_b, &data->ops, pos);
+        else
+            rrb(&data->stack_b, &data->ops, data->stack_b.size - pos);
+        pa(&data->stack_b, &data->stack_a, &data->ops, 1);
+        target--;
+    }
 }
