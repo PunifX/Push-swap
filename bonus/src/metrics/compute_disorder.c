@@ -14,10 +14,10 @@
 
 static float	calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 {
-	int i;
-	int j;
-	int mistakes;
-	int total_pairs;
+	int	i;
+	int	j;
+	int	mistakes;
+	int	total_pairs;
 
 	i = 0;
 	mistakes = 0;
@@ -42,8 +42,8 @@ static float	calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 
 float	compute_disorder(t_stack *stack)
 {
-	t_node *curr;;
-	t_node *next;
+	t_node	*curr;
+	t_node	*next;
 
 	curr = stack->head;
 	next = curr->next;
