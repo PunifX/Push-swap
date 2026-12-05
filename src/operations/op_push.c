@@ -1,48 +1,44 @@
 #include "../../include/push_swap.h"
 
-static int push(t_stack *src, t_stack *dst)
+static void merge_to_dst(t_stack *dst, t_node *a_top)
 {
-    // Example src: ["9", "-12", "1", "99", "0", "6"]  (9 is the head)
+    t_node *last_node;
 
-    // Invalid pointers, empty src, or nothing to push
-    if (!src || !dst || src->size < 1)
-        return (0);
-
-    // Stop when nb_push nodes were moved
-    // Keep a pointer to the node we are going to move
-    t_node *a_top = src->head;
-    // ---- Step 1: detach a_top from src ----
-    if (src->size == 1)
-        src->head = NULL;       // it was the only node, src becomes empty
-    else
-    {
-        // The last node skips a_top and points to the new head
-        src->head->prev->next = src->head->next; // 6 -> -12
-        // The new head points back to the last node
-        src->head->next->prev = src->head->prev; // -12 -> 6
-        // The second node becomes the new head
-        src->head = src->head->next;
-    }
-    src->size--;
-    // ---- Step 2: insert a_top at the top of dst ----
-    // Case A: dst is empty, a_top becomes its only node
     if (!dst->head || dst->size < 1)
     {
         dst->head = a_top;
-        a_top->next = a_top;    // a single node points to itself
-        a_top->prev = a_top;    // in both directions (circular)
+        a_top->next = a_top;
+        a_top->prev = a_top;
     }
-    // Case B: dst already has nodes, insert a_top before the current head
     else
     {
-        t_node *last_node = dst->head->prev; // last node of dst
-        last_node->next = a_top;    // last node points forward to a_top
-        a_top->prev = last_node;    // a_top points back to the last node
-        a_top->next = dst->head;    // a_top points forward to the old head
-        dst->head->prev = a_top;    // old head points back to a_top
-        dst->head = a_top;          // a_top is now the top of dst
+        last_node = dst->head->prev;
+        last_node->next = a_top;
+        a_top->prev = last_node;
+        a_top->next = dst->head;
+        dst->head->prev = a_top;
+        dst->head = a_top;
     }
-    dst->size++;    // one more node in dst (same in both cases)
+    dst->size++;
+}
+
+static int push(t_stack *src, t_stack *dst)
+{
+    t_node *a_top;
+
+    if (!src || !dst || src->size < 1)
+        return (0);
+    a_top = src->head;
+    if (src->size == 1)
+        src->head = NULL;
+    else
+    {
+        src->head->prev->next = src->head->next;
+        src->head->next->prev = src->head->prev; 
+        src->head = src->head->next;
+    }
+    src->size--;
+    merge_to_dst(dst, a_top);
     return (1);
 }
 
