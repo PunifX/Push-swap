@@ -79,11 +79,9 @@ bonus: $(NAME_BONUS)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
-	rm -rf $(OBJ)
 
 $(NAME_BONUS): $(OBJ_BONUS)
 	$(CC) $(CFLAGS) $(OBJ_BONUS) -o $(NAME_BONUS)
-	rm -rf $(OBJ_BONUS)
 
 $(OBJ): %.o: %.c include/push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
