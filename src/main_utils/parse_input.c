@@ -20,8 +20,10 @@ static int push_node(t_data *data, char *arg)
     num = ft_atoi(arg, &data->error);
     if (data->error.is_error)
         return (-1);
-    node = create_node(num);
     if (has_duplicate(&data->stack_a, &data->error, num))
+        return (-1);
+    node = create_node(num);
+    if (!node)
         return (-1);
     insert_at_tail(&data->stack_a, node);
     return (0);
