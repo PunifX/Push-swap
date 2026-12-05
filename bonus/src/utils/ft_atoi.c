@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:26:21 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/05 01:16:19 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/05 09:13:18 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,11 @@ static int	calculate_number(const char *s, int i, int count_minus,
 	return (res);
 }
 
-int ft_atoi(char *s, t_error *error)
+int	ft_atoi(char *s, t_error *error)
 {
-	int i;
-	int sign;
-	int res;
+	int	i;
+	int	sign;
+	int	res;
 
 	i = 0;
 	sign = 0;
