@@ -37,6 +37,11 @@ static int parse_args(t_data *data, char *argv)
     pointer = ft_split(argv, ' ');
     if (!pointer)
         return (-1);
+    if (!pointer[0])
+    {
+        freeing_memory(pointer);
+        return (-1);
+    }
     j = 0;
     while (pointer[j])
     {
