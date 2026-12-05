@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:26:21 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/03 22:03:48 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/05 01:17:33 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,12 @@ static int  calculate_number(const char *s, int i, int count_minus, t_error *err
 	while (s[i] >= '0' && s[i] <= '9')
 	{
 		res = (res * 10) + (s[i] - '0');
+		if (res > (long)INT_MAX + count_minus)
+			return (error_handler(error));
 		i++;
 	}
 	if (count_minus)
-		res = res * (-1);
-	if (res > INT_MAX || res < INT_MIN)
-		return (error_handler(error));
+		return (res * (-1));
 	return (res);
 }
 
