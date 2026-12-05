@@ -12,7 +12,7 @@
 
 #include "../../include/bonus.h"
 
-static float calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
+static float	calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 {
 	int i;
 	int j;
