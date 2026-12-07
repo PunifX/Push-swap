@@ -5,9 +5,9 @@ CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 
 HEADER		= include/push_swap.h
-HEADER_B	= bonus/include/main_bonus.h
+HEADER_B	= bonus/include/push_swap_bonus.h
 
-SRC			= src/main.c \
+SRC			= src/push_swap.c \
 			  src/init_struct/init_error.c \
 			  src/init_struct/init_flags.c \
 			  src/init_struct/init_ops.c \
@@ -45,7 +45,7 @@ SRC			= src/main.c \
 			  src/utils/ft_strcmp.c \
 			  src/utils/ft_strlcpy.c
 
-SRC_BONUS	= bonus/src/main_bonus.c \
+SRC_BONUS	= bonus/src/push_swap_bonus.c \
 			  bonus/src/error/ft_clearall_bonus.c \
 			  bonus/src/metrics/compute_disorder_bonus.c \
 			  bonus/src/operations/op.swap_bonus.c \
@@ -99,4 +99,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re
+.PHONY: clean

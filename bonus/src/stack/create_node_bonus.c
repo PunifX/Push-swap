@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 t_node	*create_node(int value)
 {

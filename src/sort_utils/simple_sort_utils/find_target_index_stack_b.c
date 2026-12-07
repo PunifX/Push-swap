@@ -20,7 +20,7 @@ static int	find_largest_index(t_stack *stack_b)
 	t_node	*curr;
 
 	i = 0;
-	b_max_val = LONG_MIN;
+	b_max_val = INT_MIN;
 	b_max_idx = 0;
 	curr = stack_b->head;
 	while (i < stack_b->size)

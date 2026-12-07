@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 static int	ft_checktype(const char *format, size_t index, va_list *args)
 {

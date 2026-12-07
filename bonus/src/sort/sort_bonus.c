@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 int	ft_sort(t_stack *stack_a, t_stack *stack_b, char *line)
 {

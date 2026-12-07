@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 static float	calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 {

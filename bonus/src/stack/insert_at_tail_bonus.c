@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 void	insert_at_tail(t_stack *stack_a, t_node *node)
 {

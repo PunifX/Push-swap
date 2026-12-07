@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 static void	core_push(t_stack *src, t_stack *dst, t_node *last_node,
 		t_node *a_top)

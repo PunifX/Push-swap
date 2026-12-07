@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/main_bonus.h"
+#include "../../include/push_swap_bonus.h"
 
 static int	ft_loop_add_content_to_list(char *buffer, t_list **head, int fd)
 {
