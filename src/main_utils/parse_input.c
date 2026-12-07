@@ -59,7 +59,7 @@ static int	parse_args(t_data *data, char *argv)
 
 int	parse_input(t_data *data, int argc, char **argv)
 {
-	int i;
+	int	i;
 
 	i = 1;
 	while (i < argc)

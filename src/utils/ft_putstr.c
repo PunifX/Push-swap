@@ -1,6 +1,6 @@
 #include "../../include/push_swap.h"
 
-int	ft_putstr(char *String)
+int	ft_putstr(char *String, int fd)
 {
 	int		count;
 	int		size;
@@ -11,12 +11,12 @@ int	ft_putstr(char *String)
 	size = 0;
 	if (!String)
 	{
-		count = ft_putstr("(null)");
+		count = ft_putstr("(null)", fd);
 		return (count);
 	}
 	while (String[index])
 	{
-		count = ft_putchar(String[index]);
+		count = ft_putchar(String[index], fd);
 		if (count == -1)
 			return (-1);
 		size += count;

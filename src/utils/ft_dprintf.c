@@ -1,19 +1,19 @@
-
 #include "../../include/push_swap.h"
 
-static int	ft_checktype(const char *format, size_t index, va_list *args)
+static int	ft_checktype(const char *format, size_t index, va_list *args
+	, int fd)
 {
 	int	count;
 
 	count = 0;
 	if (format[index] == 'c')
-		count = ft_putchar(va_arg(*args, int));
+		count = ft_putchar(va_arg(*args, int), fd);
 	if (format[index] == 'd' || format[index] == 'u' || format[index] == 'i')
-		count = ft_putnmbr(va_arg(*args, long), format[index]);
+		count = ft_putnmbr(va_arg(*args, long), format[index], fd);
 	if (format[index] == 's')
-		count = ft_putstr(va_arg(*args, char *));
+		count = ft_putstr(va_arg(*args, char *), fd);
 	if (format[index] == '%')
-		count = ft_putchar('%');
+		count = ft_putchar('%', fd);
 	return (count);
 }
 
@@ -30,7 +30,8 @@ static int	ft_check(const char *format, size_t index)
 	return (0);
 }
 
-static int	ft_sizewriter(const char *format, va_list *args, size_t index)
+static int	ft_sizewriter(const char *format, va_list *args
+	, size_t index, int fd)
 {
 	int	size;
 	int	check;
@@ -41,14 +42,14 @@ static int	ft_sizewriter(const char *format, va_list *args, size_t index)
 		check = 0;
 		if (ft_check(format, index))
 		{
-			check = ft_checktype(format, ++index, args);
+			check = ft_checktype(format, ++index, args, fd);
 			if (check == -1)
 				return (-1);
 			size += check;
 		}
 		else
 		{
-			check = ft_putchar(format[index]);
+			check = ft_putchar(format[index], fd);
 			if (check == -1)
 				return (-1);
 			size += check;
@@ -58,7 +59,7 @@ static int	ft_sizewriter(const char *format, va_list *args, size_t index)
 	return (size);
 }
 
-int	ft_printf(const char *format, ...)
+int	ft_dprintf(int fd, const char *format, ...)
 {
 	int		size;
 	va_list	args;
@@ -69,7 +70,7 @@ int	ft_printf(const char *format, ...)
 	va_start(args, format);
 	size = 0;
 	index = 0;
-	size = ft_sizewriter(format, &args, index);
+	size = ft_sizewriter(format, &args, index, fd);
 	va_end(args);
 	return (size);
 }

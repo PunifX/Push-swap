@@ -1,4 +1,3 @@
-
 #include "../../include/push_swap.h"
 
 static void	set_param(t_param *param, int *flag)

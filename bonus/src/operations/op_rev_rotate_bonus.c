@@ -1,38 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr.c                                        :+:      :+:    :+:   */
+/*   op_rev_rotate_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/04 09:03:50 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/28 18:57:22 by atatbat          ###   ########.fr       */
+/*   Created: 2026/11/28 10:59:02 by atatbat           #+#    #+#             */
+/*   Updated: 2026/11/28 10:59:02 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/push_swap_bonus.h"
 
-int	ft_putstr(char *String)
+static int	rev_rotation(t_stack *src)
 {
-	int		count;
-	int		size;
-	size_t	index;
+	if (!src || !src->head || src->size < 2)
+		return (0);
+	src->head = src->head->prev;
+	return (1);
+}
 
-	count = 0;
-	index = 0;
-	size = 0;
-	if (!String)
-	{
-		count = ft_putstr("(null)");
-		return (count);
-	}
-	while (String[index])
-	{
-		count = ft_putchar(String[index]);
-		if (count == -1)
-			return (-1);
-		size += count;
-		index++;
-	}
-	return (size);
+void	rra(t_stack *stack_a)
+{
+	rev_rotation(stack_a);
+}
+
+void	rrb(t_stack *stack_b)
+{
+	rev_rotation(stack_b);
+}
+
+void	rrr(t_stack *stack_a, t_stack *stack_b)
+{
+	if (rev_rotation(stack_a) && rev_rotation(stack_b))
+		return ;
 }

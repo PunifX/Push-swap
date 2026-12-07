@@ -37,7 +37,7 @@ static float	calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 		next = curr->next;
 		i++;
 	}
-	return ((float)mistakes / (float)total_pairs);
+	return ((float) mistakes / (float) total_pairs);
 }
 
 float	compute_disorder(t_stack *stack)
@@ -45,7 +45,6 @@ float	compute_disorder(t_stack *stack)
 	t_node	*curr;
 	t_node	*next;
 
-	;
 	curr = stack->head;
 	next = curr->next;
 	if (!stack->head || stack->size < 2)

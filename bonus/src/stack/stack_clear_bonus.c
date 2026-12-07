@@ -1,20 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_clearall.c                                      :+:      :+:    :+:   */
+/*   stack_clear_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 09:08:46 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/05 09:08:46 by yhanniou         ###   ########.fr       */
+/*   Created: 2026/12/05 09:09:21 by yhanniou          #+#    #+#             */
+/*   Updated: 2026/12/05 09:09:21 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/push_swap_bonus.h"
 
-int	ft_clearall(char **pointer, t_stack *stack_a)
+void	stack_clear(t_stack *stack)
 {
-	freeing_memory(pointer);
-	stack_clear(stack_a);
-	return (-1);
+	t_node	*nd;
+
+	if (!stack || !stack->size)
+		return ;
+	while (stack->size)
+	{
+		nd = stack->head->next;
+		free(stack->head);
+		stack->head = nd;
+		stack->size--;
+	}
+	stack->head = NULL;
 }

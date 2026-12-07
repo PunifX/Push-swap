@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bonus.c                                            :+:      :+:    :+:   */
+/*   push_swap_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/bonus.h"
+#include "../include/push_swap_bonus.h"
 
 static void	ft_read(t_stack *stack_a, t_stack *stack_b)
 {
@@ -109,15 +109,15 @@ int	main(int argc, char **argv)
 	t_stack	stack_b;
 
 	if (argc <= 1)
-		return (-1);
+		return(1);
 	ft_setup(&stack_a);
 	ft_setup(&stack_b);
 	if (ft_loop_arg(argc, argv, &stack_a) == -1)
-		return (-1);
+		return(1);
 	if (!stack_a.head)
-		return (0);
+		return(1);
 	ft_read(&stack_a, &stack_b);
 	stack_clear(&stack_a);
 	stack_clear(&stack_b);
-	return (1);
+	return(0);
 }

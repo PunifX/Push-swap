@@ -1,10 +1,9 @@
-
 #include "../../include/push_swap.h"
 
-int	ft_putchar(char Char)
+int	ft_putchar(char Char, int fd)
 {
 	int	size;
 
-	size = write(1, &Char, 1);
+	size = write(fd, &Char, 1);
 	return (size);
 }

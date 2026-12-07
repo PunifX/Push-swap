@@ -28,7 +28,8 @@ static void	push_back_to_a(t_data *data, int size)
 	int		target;
 	t_node	*curr;
 
-	target = size - 4 while (data->stack_b.size > 0)
+	target = size - 4;
+	while (data->stack_b.size > 0)
 	{
 		pos = 0;
 		curr = data->stack_b.head;
@@ -46,7 +47,7 @@ static void	push_back_to_a(t_data *data, int size)
 	}
 }
 
-static	push_to_b(t_data *data, int size, int root_n)
+static void	push_to_b(t_data *data, int size, int root_n)
 {
 	int	i;
 
