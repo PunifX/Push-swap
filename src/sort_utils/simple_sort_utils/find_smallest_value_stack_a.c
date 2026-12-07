@@ -12,26 +12,26 @@
 
 #include "../../../include/push_swap.h"
 
-int find_smallest_value_stack_a(t_stack *stack_a)
+int	find_smallest_value_stack_a(t_stack *stack_a)
 {
-    long smallest;
-    int min_idx;
-    int i;
-    t_node *curr;
-    
-    smallest = LONG_MAX;
-    min_idx = 0;
-    i = 0;
-    curr = stack_a->head;
-    while (i < stack_a->size)
-    {
-        if (curr->value < smallest)
-        {
-            smallest = curr->value;
-            min_idx = i;
-        }
-        curr = curr->next;
-        i++;
-    }
-    return (min_idx);
+	long	smallest;
+	int		min_idx;
+	int		i;
+	t_node	*curr;
+
+	smallest = LONG_MAX;
+	min_idx = 0;
+	i = 0;
+	curr = stack_a->head;
+	while (i < stack_a->size)
+	{
+		if (curr->value < smallest)
+		{
+			smallest = curr->value;
+			min_idx = i;
+		}
+		curr = curr->next;
+		i++;
+	}
+	return (min_idx);
 }

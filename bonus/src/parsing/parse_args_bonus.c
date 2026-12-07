@@ -1,23 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strcmp.c                                        :+:      :+:    :+:   */
+/*   parse_args_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 09:09:33 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/05 09:09:33 by yhanniou         ###   ########.fr       */
+/*   Created: 2026/11/28 19:09:42 by atatbat           #+#    #+#             */
+/*   Updated: 2026/11/29 10:53:09 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/main_bonus.h"
 
-int	ft_strcmp(const char *string1, const char *string2)
+int	error_handler(t_error *error)
 {
-	size_t	i;
-
-	i = 0;
-	while (string1[i] && string1[i] == string2[i])
-		i++;
-	return ((unsigned char)string1[i] - (unsigned char)string2[i]);
+	write(2, "Error\n", 6);
+	error->is_error = 1;
+	return (error->is_error);
 }

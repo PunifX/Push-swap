@@ -14,7 +14,7 @@
 
 t_node	*create_node(int value)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = malloc(sizeof(t_node));
 	if (!node)

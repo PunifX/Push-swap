@@ -1,38 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr.c                                        :+:      :+:    :+:   */
+/*   ft_strlcpy_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/04 09:03:50 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/28 18:57:22 by atatbat          ###   ########.fr       */
+/*   Created: 2026/11/28 19:14:25 by atatbat           #+#    #+#             */
+/*   Updated: 2026/11/28 19:15:24 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/main_bonus.h"
 
-int	ft_putstr(char *String)
+static size_t	ft_strlen(const char *s)
 {
-	int		count;
-	int		size;
-	size_t	index;
+	size_t	len;
 
-	count = 0;
-	index = 0;
-	size = 0;
-	if (!String)
+	len = 0;
+	while (s[len] != '\0')
+		len++;
+	return (len);
+}
+
+size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+{
+	size_t	i;
+	size_t	srclen;
+
+	srclen = ft_strlen(src);
+	i = 0;
+	if (size <= 0)
+		return (srclen);
+	while (src[i] != '\0' && i < size - 1)
 	{
-		count = ft_putstr("(null)");
-		return (count);
+		dest[i] = src[i];
+		i++;
 	}
-	while (String[index])
-	{
-		count = ft_putchar(String[index]);
-		if (count == -1)
-			return (-1);
-		size += count;
-		index++;
-	}
-	return (size);
+	dest[i] = '\0';
+	return (srclen);
 }

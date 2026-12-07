@@ -1,26 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_clear_split.c                                   :+:      :+:    :+:   */
+/*   validate_parameter_bonus.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 09:09:17 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/05 09:09:17 by yhanniou         ###   ########.fr       */
+/*   Created: 2026/12/05 09:09:07 by yhanniou          #+#    #+#             */
+/*   Updated: 2026/12/05 09:09:07 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/main_bonus.h"
 
-void	freeing_memory(char **arr)
+int	ft_validate_param(char *content)
 {
-	int	index;
-
-	index = 0;
-	while (arr[index])
+	if (!(ft_strcmp(content, "--simple")) || !(ft_strcmp(content, "--adaptive"))
+		|| !(ft_strcmp(content, "--medium")) || !(ft_strcmp(content,
+				"--complex")) || !(ft_strcmp(content, "--bench")))
 	{
-		free(arr[index]);
-		index++;
+		write(2, "Error\n", 6);
+		return (1);
 	}
-	free(arr);
+	else
+		return (0);
 }

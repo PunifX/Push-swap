@@ -1,4 +1,3 @@
-
 #include "../../include/push_swap.h"
 
 int	ft_putchar(char Char)

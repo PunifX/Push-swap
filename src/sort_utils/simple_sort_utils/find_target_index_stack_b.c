@@ -12,52 +12,52 @@
 
 #include "../../../include/push_swap.h"
 
-static find_largest_index(t_stack *stack_b)
+static int	find_largest_index(t_stack *stack_b)
 {
-    int i;
-    int b_max_val;
-    int b_max_idx;
-    t_node *curr;
+	int		i;
+	int		b_max_val;
+	int		b_max_idx;
+	t_node	*curr;
 
-    i = 0;
-    b_max_val = LONG_MIN;
-    b_max_idx = 0;
-    curr = stack_b->head;
-    while (i < stack_b->size)
-    {
-        if (curr->value > b_max_val)
-        {
-            b_max_val = curr->value;
-            b_max_idx = i;
-        }
-        curr = curr->next;
-        i++;
-    }
-    return (b_max_idx);
+	i = 0;
+	b_max_val = LONG_MIN;
+	b_max_idx = 0;
+	curr = stack_b->head;
+	while (i < stack_b->size)
+	{
+		if (curr->value > b_max_val)
+		{
+			b_max_val = curr->value;
+			b_max_idx = i;
+		}
+		curr = curr->next;
+		i++;
+	}
+	return (b_max_idx);
 }
 
-int find_target_index_stack_b(t_stack *stack_b, int val)
+int	find_target_index_stack_b(t_stack *stack_b, int val)
 {
-    int i;
-    int target_idx;
-    long best_smaller;
-    t_node *curr;
+	int		i;
+	int		target_idx;
+	long	best_smaller;
+	t_node	*curr;
 
-    i = 0;
-    target_idx = -1;
-    best_smaller = LONG_MIN;
-    curr = stack_b->head;
-    while (i < stack_b->size)
-    {
-        if (curr->value < val && curr->value > best_smaller)
-        {
-            best_smaller = curr->value;
-            target_idx = i;
-        }
-        curr = curr->next;
-        i++;
-    }
-    if (target_idx == -1)
-        return (find_largest_index(stack_b));
-    return (target_idx);
+	i = 0;
+	target_idx = -1;
+	best_smaller = INT_MIN;
+	curr = stack_b->head;
+	while (i < stack_b->size)
+	{
+		if (curr->value < val && curr->value > best_smaller)
+		{
+			best_smaller = curr->value;
+			target_idx = i;
+		}
+		curr = curr->next;
+		i++;
+	}
+	if (target_idx == -1)
+		return (find_largest_index(stack_b));
+	return (target_idx);
 }

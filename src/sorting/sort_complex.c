@@ -2,10 +2,10 @@
 
 void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
 {
-	int max;
-	int bit;
-	int index;
-	int rank;
+	int	max;
+	int	bit;
+	int	index;
+	int	rank;
 
 	rank_assign(stack_a);
 	max = stack_a->size - 1;

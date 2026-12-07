@@ -1,26 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   validate_parameter.c                               :+:      :+:    :+:   */
+/*   stack_clear_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 09:09:07 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/05 09:09:07 by yhanniou         ###   ########.fr       */
+/*   Created: 2026/12/05 09:09:21 by yhanniou          #+#    #+#             */
+/*   Updated: 2026/12/05 09:09:21 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/main_bonus.h"
 
-int	ft_validate_param(char *content)
+void	stack_clear(t_stack *stack)
 {
-	if (!(ft_strcmp(content, "--simple")) || !(ft_strcmp(content, "--adaptive"))
-		|| !(ft_strcmp(content, "--medium")) || !(ft_strcmp(content,
-				"--complex")) || !(ft_strcmp(content, "--bench")))
+	t_node	*nd;
+
+	if (!stack || !stack->size)
+		return ;
+	while (stack->size)
 	{
-		write(2, "Error\n", 6);
-		return (1);
+		nd = stack->head->next;
+		free(stack->head);
+		stack->head = nd;
+		stack->size--;
 	}
-	else
-		return (0);
+	stack->head = NULL;
 }

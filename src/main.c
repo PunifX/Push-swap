@@ -12,50 +12,50 @@
 
 #include "../include/push_swap.h"
 
-static void init_data(t_data *data)
+static void	init_data(t_data *data)
 {
 	stack_setup(&data->stack_a);
 	stack_setup(&data->stack_b);
-    ops_setup(&data->ops);
+	ops_setup(&data->ops);
 	init_flags(&data->param);
-    init_error(&data->error);
+	init_error(&data->error);
 }
 
-static void clean(t_data *data)
+static void	clean(t_data *data)
 {
-    stack_clear(&data->stack_a);
-    stack_clear(&data->stack_b);
+	stack_clear(&data->stack_a);
+	stack_clear(&data->stack_b);
 }
 
-static int fail(t_data *data)
+static int	fail(t_data *data)
 {
-    clean(data);
-    write(2, "Error\n", 6);
-    return (1);
+	clean(data);
+	write(2, "Error\n", 6);
+	return (1);
 }
 
 int	main(int argc, char **argv)
 {
-    t_data data;
-    float disorder;
-    
+	t_data	data;
+	float	disorder;
+
 	if (argc <= 1)
 		return (0);
-    init_data(&data);
-    if (parse_input(&data, argc, argv) == -1)
-        return (fail(&data));
-    if (!data.stack_a.head || is_stack_sorted(&data.stack_a))
-    {
-        clean(&data);
-        return (0);
-    }
-    disorder = compute_disorder(&data.stack_a);
-    if (data.param.adaptive)
-        run_sort_adaptive(&data, disorder);
-    else
-        run_sort(&data);
-    if (data.param.bench)
-        print_bench(&data, disorder);
-    clean(&data);
-    return (0);
+	init_data(&data);
+	if (parse_input(&data, argc, argv) == -1)
+		return (fail(&data));
+	if (!data.stack_a.head || is_stack_sorted(&data.stack_a))
+	{
+		clean(&data);
+		return (0);
+	}
+	disorder = compute_disorder(&data.stack_a);
+	if (data.param.adaptive)
+		run_sort_adaptive(&data, disorder);
+	else
+		run_sort(&data);
+	if (data.param.bench)
+		print_bench(&data, disorder);
+	clean(&data);
+	return (0);
 }

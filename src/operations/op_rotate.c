@@ -19,6 +19,7 @@ static int	rotate(t_stack *src)
 	src->head = src->head->next;
 	return (1);
 }
+
 int	ra(t_stack *stack_a, t_ops *ops, int nb_rotate)
 {
 	int	i;

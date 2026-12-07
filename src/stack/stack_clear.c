@@ -2,7 +2,7 @@
 
 void	stack_clear(t_stack *stack)
 {
-	t_node *nd;
+	t_node	*nd;
 
 	if (!stack || !stack->size)
 		return ;

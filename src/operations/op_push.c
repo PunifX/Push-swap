@@ -61,8 +61,11 @@ int	pa(t_stack *stack_b, t_stack *stack_a, t_ops *ops, int nb_pushs)
 
 int	pb(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_pushs)
 {
-	int i = 0;
-	int res = 0;
+	int	i;
+	int	res;
+
+	res = 0;
+	i = 0;
 	while (i < nb_pushs)
 	{
 		ft_printf("pb\n");

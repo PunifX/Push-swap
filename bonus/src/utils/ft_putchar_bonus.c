@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_clearall.c                                      :+:      :+:    :+:   */
+/*   ft_putchar_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 09:08:46 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/05 09:08:46 by yhanniou         ###   ########.fr       */
+/*   Created: 2026/11/01 11:27:59 by yhanniou          #+#    #+#             */
+/*   Updated: 2026/11/28 18:57:15 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/main_bonus.h"
 
-int	ft_clearall(char **pointer, t_stack *stack_a)
+int	ft_putchar(char Char)
 {
-	freeing_memory(pointer);
-	stack_clear(stack_a);
-	return (-1);
+	int	size;
+
+	size = write(1, &Char, 1);
+	return (size);
 }

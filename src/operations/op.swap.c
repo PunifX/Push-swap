@@ -55,8 +55,11 @@ int	sb(t_stack *stack_b, t_ops *ops, int nb_swaps)
 
 int	ss(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_swaps)
 {
-	int i = 0;
-	int res = 0;
+	int	i;
+	int	res;
+
+	i = 0;
+	res = 0;
 	while (i < nb_swaps)
 	{
 		if (swap(stack_a) && swap(stack_b))

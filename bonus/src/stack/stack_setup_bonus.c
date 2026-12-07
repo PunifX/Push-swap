@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar.c                                       :+:      :+:    :+:   */
+/*   stack_setup_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/01 11:27:59 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/11/28 18:57:15 by atatbat          ###   ########.fr       */
+/*   Created: 2026/12/05 09:09:22 by yhanniou          #+#    #+#             */
+/*   Updated: 2026/12/05 09:09:22 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/bonus.h"
+#include "../../include/main_bonus.h"
 
-int	ft_putchar(char Char)
+void	ft_setup(t_stack *stack)
 {
-	int	size;
-
-	size = write(1, &Char, 1);
-	return (size);
+	if (!stack)
+		return ;
+	stack->head = NULL;
+	stack->size = 0;
 }

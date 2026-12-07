@@ -19,6 +19,7 @@ static int	rev_rotation(t_stack *src)
 	src->head = src->head->prev;
 	return (1);
 }
+
 int	rra(t_stack *stack_a, t_ops *ops, int nb_rev_rotation)
 {
 	int	i;
@@ -35,6 +36,7 @@ int	rra(t_stack *stack_a, t_ops *ops, int nb_rev_rotation)
 	}
 	return (res);
 }
+
 int	rrb(t_stack *stack_b, t_ops *ops, int nb_rev_rotation)
 {
 	int	i;
@@ -51,10 +53,14 @@ int	rrb(t_stack *stack_b, t_ops *ops, int nb_rev_rotation)
 	}
 	return (res);
 }
+
 int	rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rev_rotation)
 {
-	int i = 0;
-	int res = 0;
+	int	i;
+	int	res;
+
+	i = 0;
+	res = 0;
 	while (i < nb_rev_rotation)
 	{
 		if (rev_rotation(stack_a) && rev_rotation(stack_b))

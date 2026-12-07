@@ -2,7 +2,7 @@
 
 void	freeing_memory(char **arr)
 {
-	int index;
+	int	index;
 
 	index = 0;
 	while (arr[index])
