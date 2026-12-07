@@ -12,7 +12,7 @@
 
 #include "../../include/push_swap.h"
 
-void init_error(t_error *error)
+void	init_error(t_error *error)
 {
-    error->is_error = 0;
+	error->is_error = 0;
 }

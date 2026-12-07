@@ -12,12 +12,12 @@
 
 #include "../../include/push_swap.h"
 
-static float calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
+static float	calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 {
-	int i;
-	int j;
-	int mistakes;
-	int total_pairs;
+	int	i;
+	int	j;
+	int	mistakes;
+	int	total_pairs;
 
 	i = 0;
 	mistakes = 0;
@@ -37,14 +37,15 @@ static float calculating_disorder(t_stack *stack, t_node *curr, t_node *next)
 		next = curr->next;
 		i++;
 	}
-	return ((float) mistakes / (float) total_pairs);
+	return ((float)mistakes / (float)total_pairs);
 }
 
 float	compute_disorder(t_stack *stack)
 {
-	t_node *curr;;
-	t_node *next;
+	t_node	*curr;
+	t_node	*next;
 
+	;
 	curr = stack->head;
 	next = curr->next;
 	if (!stack->head || stack->size < 2)

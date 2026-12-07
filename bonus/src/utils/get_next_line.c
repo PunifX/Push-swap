@@ -66,7 +66,7 @@ static void	ft_fill_data(t_list **head, int fd)
 
 	if (*head && ft_strchr((*head)->content, '\n') != -1)
 		return ;
-	buffer = malloc(sizeof(char) * (size_t) BUFFER_SIZE + 1);
+	buffer = malloc(sizeof(char) * (size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 	{
 		ft_lstclear(head);
