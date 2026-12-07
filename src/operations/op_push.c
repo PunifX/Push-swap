@@ -51,7 +51,7 @@ int	pa(t_stack *stack_b, t_stack *stack_a, t_ops *ops, int nb_pushs)
 	res = 0;
 	while (i < nb_pushs)
 	{
-		ft_printf("pa\n");
+		ft_dprintf(1, "pa\n");
 		res = push(stack_b, stack_a);
 		ops->pa++;
 		i++;
@@ -68,7 +68,7 @@ int	pb(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_pushs)
 	i = 0;
 	while (i < nb_pushs)
 	{
-		ft_printf("pb\n");
+		ft_dprintf(1, "pb\n");
 		res = push(stack_a, stack_b);
 		ops->pb++;
 		i++;

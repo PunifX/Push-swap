@@ -29,7 +29,7 @@ int	rra(t_stack *stack_a, t_ops *ops, int nb_rev_rotation)
 	res = 0;
 	while (i < nb_rev_rotation)
 	{
-		ft_printf("rra\n");
+		ft_dprintf(1, "rra\n");
 		res = rev_rotation(stack_a);
 		ops->rra++;
 		i++;
@@ -46,7 +46,7 @@ int	rrb(t_stack *stack_b, t_ops *ops, int nb_rev_rotation)
 	res = 0;
 	while (i < nb_rev_rotation)
 	{
-		ft_printf("rrb\n");
+		ft_dprintf(1, "rrb\n");
 		res = rev_rotation(stack_b);
 		ops->rrb++;
 		i++;
@@ -65,7 +65,7 @@ int	rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_rev_rotation)
 	{
 		if (rev_rotation(stack_a) && rev_rotation(stack_b))
 		{
-			ft_printf("rrr\n");
+			ft_dprintf(1, "rrr\n");
 			ops->rrr++;
 			res = 1;
 		}

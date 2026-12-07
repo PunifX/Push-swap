@@ -28,7 +28,7 @@ int	sa(t_stack *stack_a, t_ops *ops, int nb_swaps)
 	res = 0;
 	while (i < nb_swaps)
 	{
-		ft_printf("sa\n");
+		ft_dprintf(1, "sa\n");
 		res = swap(stack_a);
 		ops->sa++;
 		i++;
@@ -45,7 +45,7 @@ int	sb(t_stack *stack_b, t_ops *ops, int nb_swaps)
 	res = 0;
 	while (i < nb_swaps)
 	{
-		ft_printf("sb\n");
+		ft_dprintf(1, "sb\n");
 		res = swap(stack_b);
 		ops->sb++;
 		i++;
@@ -64,7 +64,7 @@ int	ss(t_stack *stack_a, t_stack *stack_b, t_ops *ops, int nb_swaps)
 	{
 		if (swap(stack_a) && swap(stack_b))
 		{
-			ft_printf("ss\n");
+			ft_dprintf(1, "ss\n");
 			ops->ss++;
 			res = 1;
 		}

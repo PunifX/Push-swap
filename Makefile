@@ -37,13 +37,14 @@ SRC			= src/push_swap.c \
 			  src/stack/stack_setup.c \
 			  src/utils/ft_atoi.c \
 			  src/utils/ft_clear_split.c \
-			  src/utils/ft_printf.c \
+			  src/utils/ft_dprintf.c \
 			  src/utils/ft_putchar.c \
 			  src/utils/ft_putnmbr.c \
 			  src/utils/ft_putstr.c \
 			  src/utils/ft_split.c \
 			  src/utils/ft_strcmp.c \
-			  src/utils/ft_strlcpy.c
+			  src/utils/ft_strlcpy.c \
+			  src/main_utils/disorder_zero.c
 
 SRC_BONUS	= bonus/src/push_swap_bonus.c \
 			  bonus/src/error/ft_clearall_bonus.c \

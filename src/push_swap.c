@@ -30,8 +30,16 @@ static void	clean(t_data *data)
 static int	fail(t_data *data)
 {
 	clean(data);
-	write(2, "Error\n", 6);
+	ft_dprintf(2, "Error\n");
 	return (1);
+}
+
+static int	check_one(t_data *data)
+{
+	if (data->stack_a.size == 1)
+		return (1);
+	else
+		return (0);
 }
 
 int	main(int argc, char **argv)
@@ -44,12 +52,14 @@ int	main(int argc, char **argv)
 	init_data(&data);
 	if (parse_input(&data, argc, argv) == -1)
 		return (fail(&data));
-	if (!data.stack_a.head || is_stack_sorted(&data.stack_a))
+	if (!data.stack_a.head || check_one(&data))
 	{
 		clean(&data);
 		return (0);
 	}
 	disorder = compute_disorder(&data.stack_a);
+	if (disorder_zero(disorder, &data))
+		return (0);
 	if (data.param.adaptive)
 		run_sort_adaptive(&data, disorder);
 	else
