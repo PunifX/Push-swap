@@ -6,20 +6,23 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:16:08 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/04 15:35:59 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/07 10:43:44 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../include/push_swap.h"
 
-int find_target_index_stack_b(t_stack *stack_b, int val)
+static find_largest_index(t_stack *stack_b)
 {
-    int i = 0;
-    int target_idx = -1;
-    long best_smaller = LONG_MIN;
-    int b_max_idx = 0;
-    long b_max_val = LONG_MIN;
-    t_node *curr = stack_b->head;
+    int i;
+    int b_max_val;
+    int b_max_idx;
+    t_node *curr;
+
+    i = 0;
+    b_max_val = LONG_MIN;
+    b_max_idx = 0;
+    curr = stack_b->head;
     while (i < stack_b->size)
     {
         if (curr->value > b_max_val)
@@ -27,6 +30,25 @@ int find_target_index_stack_b(t_stack *stack_b, int val)
             b_max_val = curr->value;
             b_max_idx = i;
         }
+        curr = curr->next;
+        i++;
+    }
+    return (b_max_idx);
+}
+
+int find_target_index_stack_b(t_stack *stack_b, int val)
+{
+    int i;
+    int target_idx;
+    long best_smaller;
+    t_node *curr;
+
+    i = 0;
+    target_idx = -1;
+    best_smaller = LONG_MIN;
+    curr = stack_b->head;
+    while (i < stack_b->size)
+    {
         if (curr->value < val && curr->value > best_smaller)
         {
             best_smaller = curr->value;
@@ -36,6 +58,6 @@ int find_target_index_stack_b(t_stack *stack_b, int val)
         i++;
     }
     if (target_idx == -1)
-        return (b_max_idx);
+        return (find_largest_index(stack_b));
     return (target_idx);
 }

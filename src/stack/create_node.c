@@ -12,16 +12,16 @@
 
 #include "../../include/push_swap.h"
 
-t_node *create_node(int value)
+t_node	*create_node(int value)
 {
-    t_node *node;
-    
-    node = malloc(sizeof(t_node));
-    if (!node)
-        return (NULL);
-    node->value = value;
-    node->next = node;
-    node->prev = node;
-    node->rank = 0;
-    return (node);
+	t_node *node;
+
+	node = malloc(sizeof(t_node));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->next = node;
+	node->prev = node;
+	node->rank = 0;
+	return (node);
 }

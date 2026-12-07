@@ -12,8 +12,8 @@
 
 #include "../../include/push_swap.h"
 
-int error_handler(t_error *error)
+int	error_handler(t_error *error)
 {
-    error->is_error = 1;
-    return (error->is_error);
+	error->is_error = 1;
+	return (error->is_error);
 }

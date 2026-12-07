@@ -13,7 +13,7 @@
 #include "../../include/bonus.h"
 
 static int	calculate_number(const char *s, int i, int count_minus,
-	t_error	*error)
+		t_error *error)
 {
 	long	res;
 

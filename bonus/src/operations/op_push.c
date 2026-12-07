@@ -12,8 +12,8 @@
 
 #include "../../include/bonus.h"
 
-static void	core_push(t_stack *src, t_stack *dst, t_node *last_node
-	, t_node *a_top)
+static void	core_push(t_stack *src, t_stack *dst, t_node *last_node,
+		t_node *a_top)
 {
 	if (src->size == 1)
 		src->head = NULL;

@@ -12,7 +12,8 @@
 
 #include "../../include/push_swap.h"
 
-static int  calculate_number(const char *s, int i, int count_minus, t_error *error)
+static int	calculate_number(const char *s, int i, int count_minus,
+		t_error *error)
 {
 	long	res;
 
@@ -29,11 +30,11 @@ static int  calculate_number(const char *s, int i, int count_minus, t_error *err
 	return (res);
 }
 
-int ft_atoi(char *s, t_error *error)
+int	ft_atoi(char *s, t_error *error)
 {
-	int i;
-	int sign;
-	int res;
+	int	i;
+	int	sign;
+	int	res;
 
 	i = 0;
 	sign = 0;
