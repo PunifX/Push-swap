@@ -12,50 +12,72 @@
 
 #include "../../include/push_swap.h"
 
-static void	is_stack_a_size_3(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+static int find_small(t_stack *stack_b, int value)
 {
-	if (stack_a->size <= 3)
+	int	index;
+	int	best_index;
+	int	best_value;
+	t_stack *curr;
+
+	best_index = -1;
+	index = 0;
+	curr = stack_b->head;
+	best_value = 0;
+
+	while(index < stack_b->size)
 	{
-		sort_three(stack_a, ops);
-		return ;
+		if (value > curr->value && (value > best_value || best_index == -1))
+		{
+			best_index = index;
+			best_value = curr->value;
+		}
+		curr = curr->next;
+		index++;
 	}
-	pb(stack_a, stack_b, ops, 2);
 }
-
-static void	push_to_b(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+static int	find_biggest(t_stack *stack_a, int value)
 {
-	int	target_idx;
 
-	while (stack_a->size > 3)
+}
+static void	push_b(t_stack *stack_a, t_stack *stack_b,t_ops *ops)
+{
+	int	index;
+
+	pb(stack_a,stack_b,ops,2);
+	while(stack_a->size > 3)
 	{
-		target_idx = find_target_index_stack_b(stack_b, stack_a->head->value);
-		handle_ops_b(stack_b, ops, target_idx);
-		pb(stack_a, stack_b, ops, 1);
+		index = find_small(stack_b, stack_a->value);
+		if (index >= stack_b->size / 2)
+			rrb(stack_b,ops,stack->size - index);
+		else
+			rb(stack_b,ops,index);
+		pb(stack_a,stack_b,ops,1);
 	}
+	sort_three(stack_a,ops);
 }
-
-static void	push_to_a(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+static void push_a(t_stack *stack_a, t_stack *stack_b,t_ops *ops)
 {
-	int	target_idx;
+	int	index;
 
-	while (stack_b->size > 0)
+	while(stack_b->size)
 	{
-		target_idx = find_target_index_stack_a(stack_a, stack_b->head->value);
-		handle_ops_a(stack_a, ops, target_idx);
-		pa(stack_b, stack_a, ops, 1);
+		index = find_biggest(stack_a, stack_b->value);
+		if (index >= stack_a->size / 2)
+			rra(stack_b,ops,stack->size - index);
+		else
+			ra(stack_b,ops,1,index);
+		pa(stack_b,stack_a,ops,1);
 	}
 }
 
 int	insertion_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
 {
-	int	min_idx;
-
-	is_stack_a_size_3(stack_a, stack_b, ops);
-	push_to_b(stack_a, stack_b, ops);
 	if (stack_a->size == 3)
-		sort_three(stack_a, ops);
-	push_to_a(stack_a, stack_b, ops);
-	min_idx = find_smallest_value_stack_a(stack_a);
-	handle_ops_a(stack_a, ops, min_idx);
-	return (1);
+	{
+		sort_three(stack_a,ops);
+		return ;
+	} 
+	push_b(stack_a,stack_b,ops);
+	push_a(stack_a,stack_b,ops);
+	return (resort(stack_a,ops));
 }
