@@ -17,7 +17,7 @@ void run_sort(t_data *data)
     if (data->param.simple)
         insertion_sort(&data->stack_a, &data->stack_b, &data->ops);
     else if (data->param.medium)
-        chunk_based(data);
+        chunk_based_sort(data);
     else if (data->param.complex)
         radix_sort(&data->stack_a, &data->stack_b, &data->ops);
 }

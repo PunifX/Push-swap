@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
-#include <stdio.h>
 
 static int root_of_stack_size(int size)
 {
@@ -23,39 +22,13 @@ static int root_of_stack_size(int size)
     return (root_n);
 }
 
-void  chunk_based(t_data *data)
+static void push_back_to_a(t_data *data, int size)
 {
-    int root_n;
-    int i;
-    int size;
-
-    if (data->stack_a.size == 3)
-    {
-        sort_three(&data->stack_a, &data->ops);
-        return ;
-    }
-
-    i = 0;
-    root_n = root_of_stack_size(data->stack_a.size);
-    size = data->stack_a.size;
-    rank_assign(&data->stack_a);
-    while (i < size - 3)
-    {
-        if (data->stack_a.head->rank <= root_n + i && data->stack_a.head->rank < size - 3)
-        {
-            pb(&data->stack_a, &data->stack_b, &data->ops, 1);
-            if (data->stack_b.head->rank < i)
-                rb(&data->stack_b, &data->ops, 1);
-            i++;
-        }
-        else
-            ra(&data->stack_a, &data->ops, 1);
-    }
-    sort_three(&data->stack_a, &data->ops);
-    i = 0;
     int pos;
-    int target = size - 4; // 4
+    int target;
     t_node *curr;
+
+    target = size - 4
     while (data->stack_b.size > 0)
     {
         pos = 0;
@@ -72,4 +45,42 @@ void  chunk_based(t_data *data)
         pa(&data->stack_b, &data->stack_a, &data->ops, 1);
         target--;
     }
+}
+
+static push_to_b(t_data *data, int size, int root_n)
+{
+    int i;
+
+    i = 0;
+    while (i < size - 3)
+    {
+        if (data->stack_a.head->rank <= root_n + i && data->stack_a.head->rank < size - 3)
+        {
+            pb(&data->stack_a, &data->stack_b, &data->ops, 1);
+            if (data->stack_b.head->rank < i)
+                rb(&data->stack_b, &data->ops, 1);
+            i++;
+        }
+        else
+            ra(&data->stack_a, &data->ops, 1);
+    }
+}
+
+void  chunk_based_sort(t_data *data)
+{
+    int root_n;
+    int size;
+
+    if (data->stack_a.size == 3)
+    {
+        sort_three(&data->stack_a, &data->ops);
+        return ;
+    }
+
+    root_n = root_of_stack_size(data->stack_a.size);
+    size = data->stack_a.size;
+    rank_assign(&data->stack_a);
+    push_to_b(data, size, root_n);
+    sort_three(&data->stack_a, &data->ops);
+    push_back_to_a(data, size);
 }
