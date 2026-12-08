@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:46:45 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/03 15:46:45 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/08 12:47:48 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,11 @@ void	run_sort(t_data *data)
 
 void	run_sort_adaptive(t_data *data, float disorder)
 {
+	if (data->stack_a.size <= 3)
+	{
+		sort_three(&data->stack_a, &data->ops);
+		return ;
+	}
 	if (disorder < 0.2)
 		data->param.simple = 1;
 	else if (disorder < 0.5)
