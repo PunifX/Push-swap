@@ -44,7 +44,8 @@ SRC			= src/push_swap.c \
 			  src/utils/ft_split.c \
 			  src/utils/ft_strcmp.c \
 			  src/utils/ft_strlcpy.c \
-			  src/main_utils/disorder_zero.c
+			  src/main_utils/disorder_zero.c \
+			  src/sort_utils/simple_sort_utils/sort_five.c
 
 SRC_BONUS	= bonus/src/push_swap_bonus.c \
 			  bonus/src/error/ft_clearall_bonus.c \
