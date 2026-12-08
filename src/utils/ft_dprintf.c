@@ -1,7 +1,7 @@
 #include "../../include/push_swap.h"
 
-static int	ft_checktype(const char *format, size_t index, va_list *args
-	, int fd)
+static int	ft_checktype(const char *format, size_t index, va_list *args,
+		int fd)
 {
 	int	count;
 
@@ -30,8 +30,8 @@ static int	ft_check(const char *format, size_t index)
 	return (0);
 }
 
-static int	ft_sizewriter(const char *format, va_list *args
-	, size_t index, int fd)
+static int	ft_sizewriter(const char *format, va_list *args, size_t index,
+		int fd)
 {
 	int	size;
 	int	check;

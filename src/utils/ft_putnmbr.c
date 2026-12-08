@@ -74,8 +74,8 @@ int	ft_putnmbr(long number, char Char, int fd)
 
 	size = 0;
 	if (Char == 'd' || Char == 'i')
-		return (ft_put_decimal_int((int) number, fd));
+		return (ft_put_decimal_int((int)number, fd));
 	if (Char == 'u')
-		return (ft_put_unsigned_decimal((unsigned int) number, fd));
+		return (ft_put_unsigned_decimal((unsigned int)number, fd));
 	return (size);
 }

@@ -13,7 +13,7 @@
 #include "../../include/push_swap.h"
 
 static int	calculate_number(const char *s, int i, int count_minus,
-	t_error	*error)
+		t_error *error)
 {
 	long	res;
 
@@ -21,7 +21,7 @@ static int	calculate_number(const char *s, int i, int count_minus,
 	while (s[i] >= '0' && s[i] <= '9')
 	{
 		res = (res * 10) + (s[i] - '0');
-		if (res > (long) INT_MAX + count_minus)
+		if (res > (long)INT_MAX + count_minus)
 			return (error_handler(error));
 		i++;
 	}

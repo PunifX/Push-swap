@@ -15,7 +15,7 @@
 static int	total_ops(t_ops *ops)
 {
 	return (ops->pa + ops->pb + ops->ra + ops->rb + ops->rr + ops->rra
-		+ops->rrb + ops->rrr + ops->sa + ops->sb + ops->ss);
+		+ ops->rrb + ops->rrr + ops->sa + ops->sb + ops->ss);
 }
 
 static char	*sort_name(t_param *flag)
@@ -51,9 +51,7 @@ void	print_bench(t_data *data, float disorder)
 	int	pct;
 
 	pct = (int)(disorder * 10000 + 0.5);
-	ft_dprintf(2, "[bench]: disorder: %d.%d%d%%\n",
-		pct / 100,
-		(pct / 10) % 10,
+	ft_dprintf(2, "[bench]: disorder: %d.%d%d%%\n", pct / 100, (pct / 10) % 10,
 		pct % 10);
 	ft_dprintf(2, "[bench]: strategy: %s / %s\n", sort_name(&data->param),
 		complexity(&data->param));
