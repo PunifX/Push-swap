@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bonus.h                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:08:35 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/05 09:08:35 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:22:52 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,6 @@ void				ft_lstclear(t_list **head);
 char				*ft_list_to_string(t_list *head);
 void				insert_at_tail(t_stack *stack_a, t_node *node);
 size_t				ft_strlcpy(char *dest, const char *src, size_t size);
-int					is_stack_sorted(t_stack *stack_a);
 int					ft_strcmp(const char *string1, const char *string2);
 int					ft_sort(t_stack *stack_a, t_stack *stack_b, char *line);
 int					ft_clearall(char **pointer, t_stack *stack_a);
