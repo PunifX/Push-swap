@@ -123,5 +123,5 @@ void				run_sort_adaptive(t_data *data, float disorder);
 int					parse_input(t_data *data, int argc, char **argv);
 void				print_bench(t_data *data, float disorder);
 void				chunk_based_sort(t_data *data);
-void 				sort_five(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+void				sort_five(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 #endif
