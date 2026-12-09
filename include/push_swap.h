@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:39:49 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/08 17:19:13 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/09 15:22:14 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,6 @@ void				init_flags(t_param *param);
 void				radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 void				rank_assign(t_stack *stack_a);
 void				ops_setup(t_ops *ops);
-int					is_stack_sorted(t_stack *stack_a);
 void				handle_ops_a(t_stack *stack_a, t_ops *ops, int target_idx);
 void				handle_ops_b(t_stack *stack_b, t_ops *ops, int target_idx);
 void				init_error(t_error *error);
