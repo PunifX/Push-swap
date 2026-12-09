@@ -6,7 +6,7 @@
 
 push_swap is a C program that sorts a stack of integers using a second stack and a limited set of operations, while printing the shortest list of operations it can find. The integers are given as arguments (the first argument is the top of stack `a`), the operations are printed on standard output one per line, and errors are reported with `Error` on standard error.
 
-The goal of the project is to experience algorithmic complexity in a concrete way. The cost of a strategy is measured in **number of Push_swap operations**, not in CPU time. The binary embeds four strategies and can pick one at runtime:
+The goal of the project is to experience algorithmic complexity in a concrete way. The cost of a strategy is measured in **number of Push_swap operations**. Strategies:
 
 | Selector | Strategy | Complexity (in operations) |
 |----------|----------|----------------------------|
@@ -34,7 +34,7 @@ Before any move, the program computes the disorder of stack `a`:
 disorder = (number of pairs (i, j), i < j, with a[i] > a[j]) / (total number of pairs)
 ```
 
-It is `0` for a sorted stack and `1` for a reversed one. A uniformly random permutation has a disorder close to `0.5`. The computation is O(n²) CPU time but uses no operation.
+It is `0` for a sorted stack and `1` for a reversed one. A uniformly random permutation has a disorder close to `0.5`.
 
 ## Instructions
 
@@ -65,7 +65,7 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
 ARG="4 67 3 87 23"; ./push_swap --bench --adaptive $ARG 2> bench.txt | ./checker $ARG
 ```
 
-With `--bench`, the following is printed on **standard error** after sorting: the disorder (in %, two decimals), the strategy and its complexity class, the total number of operations, and the count of each operation. The operations stay on standard output.
+With `--bench`, the following is printed on **standard error** after sorting: the disorder (in %), the strategy and its complexity class, the total number of operations, and the count of each operation. The operations stay on standard output.
 
 ### Error handling
 
@@ -129,8 +129,8 @@ Measured with our `checker` on random permutations (values between -5000 and 499
 
 | Strategy | 100 numbers | 500 numbers |
 |----------|-------------|-------------|
-| `--simple` | 1334 | 32092 |
-| `--medium` | 582 | 5180 |
+| `--simple` | <1500 | <33000 |
+| `--medium` | <=600 |   <5500      |
 | `--complex` | 1084 | 6784 |
 | `--adaptive` | 570 to 1084 (medium or complex depending on the draw) | 4997 to 6784 |
 
@@ -160,25 +160,47 @@ With the default `--adaptive` selector, 100 random numbers use between 570 and 1
 
 ## Contributions
 
-- **yhanniou**: `main`, `ft_strcmp`, argument parsing and validation ,(`ft_split`, flags), `ft_clear_split`, the base `get_next_line` and its helpers, `--bench` output, the disorder metrix, , the complex strategy, the `checker` bonus (`push_swap_bonus.c`, instruction runner, error clearing), and the Makefile.
-- **atatbat**: `main`, stack utilities (setup, node creation, insertion, clearing), the operation functions with counters, the base `ft_printf` and its helpers, argument parsing and validation (`ft_atoi`, duplicates), `sort_three`, the simple, medium sorting strategies and their helpers, and the adaptive selection.
+| Contributor | Work |
+|---|---|
+| **yhanniou** | • Implement swap and push operations (`sa`, `sb`, `ss`, `pa`, `pb`) with edge-case guards for empty or single-node stacks<br>• Build CLI argument tokenizer and flag extractor (`--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`) plus silent no-arg exit<br>• Implement `--bench` telemetry formatting on stderr (disorder %, strategy label, total ops, and per-op counts)<br>• Implement the stdin instruction reader loop using `get_next_line` and clean memory teardown<br>• Implement strict instruction parser/validator, silent stack execution, and `OK\n` / `KO\n` / `Error\n` output<br>• Sorting complex |
+| **atatbat** | • Implement rotate and reverse-rotate operations (`ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`) in O(1) pointer shifts<br>• Build integer parser (`INT_MIN` / `INT_MAX` bounds, duplicate detection, `Error\n` on stderr) and coordinate compression (ranks `0..n-1`)<br>• Implement `compute_disorder()` to count pairwise inversions before any sorting move runs<br>• Simple `insertion_sort()` and medium `chunk_based_sort()` sorting strategies and their helpers, and the adaptive selection<br>• `main`, stack utilities (setup, node creation, insertion, clearing)<br>• `sort_three()` and `sort_five` optimization |
 
 ## Resources
 
 ### References
 
-- Subject of the project (push_swap, version 1.2).
-- 42 cursus guide: https://42-cursus.gitbook.io/guide
-- Big-O notation: https://en.wikipedia.org/wiki/Big_O_notation
-- Insertion sort: https://en.wikipedia.org/wiki/Insertion_sort
-- Radix sort: https://en.wikipedia.org/wiki/Radix_sort
-- Doubly linked list: https://en.wikipedia.org/wiki/Doubly_linked_list
+### Big-O notation
+- [Wikipedia: Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)
+- [Article: freeCodeCamp, all you need to know about Big O](https://www.freecodecamp.org/news/all-you-need-to-know-about-big-o-notation-to-crack-your-next-coding-interview-9d575e7eec4/)
+- [YouTube playlist: Big-O](https://youtube.com/playlist?list=PLBZBJbE_rGRV8D7XZ08LK6z-4zPoWzu5H)
+
+### Time and space complexity
+- [GeeksforGeeks: Time complexity and space complexity](https://www.geeksforgeeks.org/dsa/time-complexity-and-space-complexity/)
+
+### Insertion sort
+- [Wikipedia: Insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
+- [GeeksforGeeks: Insertion sort algorithm](https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/)
+- [YouTube: Insertion sort](https://youtu.be/z8e3zsEUhg4)
+
+### Radix sort
+- [Wikipedia: Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
+- [GeeksforGeeks: Radix sort](https://www.geeksforgeeks.org/dsa/radix-sort/)
+- [GeeksforGeeks: Counting sort](https://www.geeksforgeeks.org/dsa/counting-sort/)
+- [YouTube: Radix sort (1)](https://youtu.be/BGeOwlIGRGI)
+- [YouTube: Radix sort (2)](https://www.youtube.com/watch?v=XiuSW_mEn7g)
+
+### Doubly linked list
+- [Wikipedia: Doubly linked list](https://en.wikipedia.org/wiki/Doubly_linked_list)
+- [YouTube: Circular doubly linked list (1)](https://youtu.be/MssP72HPtOM)
+- [YouTube: Circular doubly linked list (2)](https://youtu.be/jXu-H7XuClE)
+
+### push_swap
+- [YouTube: push_swap walkthrough](https://youtu.be/OaG81sDEpVk)
+- [push_swap visualizer](https://push-swap-visualizer.netlify.app/)
+
+### Useful playlists
+- [YouTube playlist: Data structures and algorithms](https://youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O)
 
 ### Use of AI
 
-AI was used as a learning and review aid, never to write the algorithms:
-
-- to explain concepts, for example how a chunk-based sort works and why its cost is O(n√n);
-- to help draft this README.
-
-The C code of the project was written by us, and we are able to explain every part of it.
+AI was used solely as a helper to clarify complex concepts, adhering to the curriculum's rule against taking shortcuts. It was not used to generate code directly or provide direct answers. 
