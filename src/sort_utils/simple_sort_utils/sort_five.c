@@ -6,32 +6,32 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:57:44 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/09 12:34:45 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:41:22 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../include/push_swap.h"
 
-void	sort_five(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+void	sort_five(t_data *data)
 {
 	int	size;
 	int	i;
 
 	i = 0;
-	rank_assign(stack_a);
-	size = stack_a->size;
+	rank_assign(&data->stack_a);
+	size = data->stack_a.size;
 	while (i < size - 3)
 	{
-		if (stack_a->head->rank < size - 3)
+		if (data->stack_a.head->rank < size - 3)
 		{
-			pb(stack_a, stack_b, ops, 1);
+			pb(&data->stack_a, &data->stack_b, &data->ops, 1);
 			i++;
 		}
-		ra(stack_a, ops, 1);
+		ra(&data->stack_a, &data->ops, 1);
 	}
-	sort_three(stack_a, ops);
-	if (stack_b->head->value < stack_b->head->next->value)
-		rb(stack_b, ops, 1);
-	while (stack_b->size)
-		pa(stack_b, stack_a, ops, 1);
+	sort_three(data);
+	if (data->stack_b.head->value < data->stack_b.head->next->value)
+		rb(&data->stack_b, &data->ops, 1);
+	while (data->stack_b.size)
+		pa(&data->stack_b, &data->stack_a, &data->ops, 1);
 }
