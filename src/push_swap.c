@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/04 16:41:03 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:56:13 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,6 @@ static int	fail(t_data *data)
 	return (1);
 }
 
-static int	check_one(t_data *data)
-{
-	if (data->stack_a.size == 1)
-		return (1);
-	else
-		return (0);
-}
-
 int	main(int argc, char **argv)
 {
 	t_data	data;
@@ -52,7 +44,7 @@ int	main(int argc, char **argv)
 	init_data(&data);
 	if (parse_input(&data, argc, argv) == -1)
 		return (fail(&data));
-	if (!data.stack_a.head || check_one(&data))
+	if (!data.stack_a.head)
 	{
 		clean(&data);
 		return (0);
