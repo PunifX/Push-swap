@@ -6,36 +6,38 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:17:50 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/10 15:30:09 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:51:13 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+void	radix_sort(t_data *data)
 {
 	int	max;
 	int	bit;
 	int	index;
 	int	rank;
 
-	rank_assign(stack_a);
-	max = stack_a->size - 1;
+	if (!data->disorder)
+		return ;
+	rank_assign(&data->stack_a);
+	max = data->stack_a.size - 1;
 	bit = 0;
 	while (max >> bit)
 	{
-		index = stack_a->size;
+		index = data->stack_a.size;
 		while (index)
 		{
-			rank = stack_a->head->rank;
+			rank = data->stack_a.head->rank;
 			if (rank >> bit & 1)
-				ra(stack_a, ops, 1);
+				ra(&data->stack_a, &data->ops, 1);
 			else
-				pb(stack_a, stack_b, ops, 1);
+				pb(&data->stack_a, &data->stack_b, &data->ops, 1);
 			index--;
 		}
-		while (stack_b->head)
-			pa(stack_b, stack_a, ops, 1);
+		while (data->stack_b.head)
+			pa(&data->stack_b, &data->stack_a, &data->ops, 1);
 		bit++;
 	}
 }

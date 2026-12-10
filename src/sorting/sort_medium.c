@@ -72,15 +72,17 @@ void	chunk_based_sort(t_data *data)
 	int	root_n;
 	int	size;
 
+	if (!data->disorder)
+		return ;
 	if (data->stack_a.size == 3)
 	{
-		sort_three(&data->stack_a, &data->ops);
+		sort_three(data);
 		return ;
 	}
 	root_n = root_of_stack_size(data->stack_a.size);
 	size = data->stack_a.size;
 	rank_assign(&data->stack_a);
 	push_to_b(data, size, root_n);
-	sort_three(&data->stack_a, &data->ops);
+	sort_three(data);
 	push_back_to_a(data, size);
 }
