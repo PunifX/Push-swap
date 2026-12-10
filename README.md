@@ -189,6 +189,9 @@ With the default `--adaptive` selector, 100 random numbers use between 570 and 1
 - [YouTube: Radix sort (1)](https://youtu.be/BGeOwlIGRGI)
 - [YouTube: Radix sort (2)](https://www.youtube.com/watch?v=XiuSW_mEn7g)
 
+### Chunk sort
+- [Efficient Chunk-Based Sorting Algorithm](https://www.scribd.com/document/944042820/Pratap-Dsa-2)
+
 ### Doubly linked list
 - [Wikipedia: Doubly linked list](https://en.wikipedia.org/wiki/Doubly_linked_list)
 - [YouTube: Circular doubly linked list (1)](https://youtu.be/MssP72HPtOM)
