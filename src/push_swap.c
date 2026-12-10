@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:26:49 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/10 15:56:13 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:50:10 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ static int	fail(t_data *data)
 int	main(int argc, char **argv)
 {
 	t_data	data;
-	float	disorder;
 
 	if (argc <= 1)
 		return (0);
@@ -49,15 +48,13 @@ int	main(int argc, char **argv)
 		clean(&data);
 		return (0);
 	}
-	disorder = compute_disorder(&data.stack_a);
-	if (disorder_zero(disorder, &data))
-		return (0);
+	data.disorder = compute_disorder(&data.stack_a);
 	if (data.param.adaptive)
-		run_sort_adaptive(&data, disorder);
+		run_sort_adaptive(&data);
 	else
 		run_sort(&data);
 	if (data.param.bench)
-		print_bench(&data, disorder);
+		print_bench(&data);
 	clean(&data);
 	return (0);
 }
