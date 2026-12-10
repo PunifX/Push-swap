@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:02:53 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/03 16:02:53 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:23:21 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +46,11 @@ static void	print_ops(t_ops *ops)
 		ops->ra, ops->rb, ops->rr, ops->rra, ops->rrb, ops->rrr);
 }
 
-void	print_bench(t_data *data, float disorder)
+void	print_bench(t_data *data)
 {
 	int	pct;
 
-	pct = (int)(disorder * 10000 + 0.5);
+	pct = (int)(data->disorder * 10000 + 0.5);
 	ft_dprintf(2, "[bench]: disorder: %d.%d%d%%\n", pct / 100, (pct / 10) % 10,
 		pct % 10);
 	ft_dprintf(2, "[bench]: strategy: %s / %s\n", sort_name(&data->param),
