@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:09:37 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/09 17:34:05 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:39:52 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	ft_read(t_stack *stack_a, t_stack *stack_b)
 	char	*line;
 
 	line = get_next_line(0);
-	while ((line))
+	while (line)
 	{
 		if (!ft_sort(stack_a, stack_b, line))
 		{
@@ -31,7 +31,6 @@ static void	ft_read(t_stack *stack_a, t_stack *stack_b)
 		free(line);
 		line = get_next_line(0);
 	}
-	free(line);
 	disorder = compute_disorder(stack_a);
 	if (disorder == 0 && !stack_b->size)
 		ft_printf("OK\n");
@@ -54,14 +53,14 @@ static int	ft_node_creation_from_pointer(char **pointer, t_stack *stack_a,
 	{
 		if (ft_validate_param(pointer[j]))
 			return (ft_clearall(pointer, stack_a));
-		if (!pointer[j])
-			break ;
 		num = ft_atoi(pointer[j], error);
 		if (error->is_error)
 			return (ft_clearall(pointer, stack_a));
 		if (has_duplicate(stack_a, error, num))
 			return (ft_clearall(pointer, stack_a));
 		node = create_node(num);
+		if (!node)
+			return (ft_clearall(pointer, stack_a));
 		insert_at_tail(stack_a, node);
 		j++;
 	}
