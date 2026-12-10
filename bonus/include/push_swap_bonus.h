@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:08:35 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/09 17:26:20 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:14:03 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,40 +40,10 @@ typedef struct s_stack
 	int				size;
 }					t_stack;
 
-typedef struct s_ops
-{
-	int				sa;
-	int				sb;
-	int				ss;
-	int				pa;
-	int				pb;
-	int				ra;
-	int				rb;
-	int				rr;
-	int				rra;
-	int				rrb;
-	int				rrr;
-}					t_ops;
-
-typedef struct s_param
-{
-	int				simple;
-	int				medium;
-	int				complex;
-	int				adaptive;
-	int				bench;
-}					t_param;
-
 typedef struct s_error
 {
 	int				is_error;
 }					t_error;
-
-typedef struct s_rot
-{
-	int				(*rotate)(t_stack *, t_ops *, int);
-	int				(*rev_rotate)(t_stack *, t_ops *, int);
-}					t_rot;
 
 void				ft_setup(t_stack *stack);
 void				freeing_memory(char **arr);
@@ -101,8 +71,6 @@ void				sa(t_stack *stack_a);
 t_node				*create_node(int value);
 char				**ft_split(char const *s, char c);
 int					ft_validate_param(char *content);
-void				init_param(t_param *param);
-void				ops_setup(t_ops *ops);
 char				*get_next_line(int fd);
 ssize_t				ft_strchr(char *content, char c);
 char				*ft_strdup(char *content, ssize_t n);
