@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:16:08 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/07 10:43:44 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:02:41 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 static int	find_largest_index(t_stack *stack_b)
 {
 	int		i;
-	int		b_max_val;
+	long	b_max_val;
 	int		b_max_idx;
 	t_node	*curr;
 
 	i = 0;
-	b_max_val = INT_MIN;
+	b_max_val = LONG_MIN;
 	b_max_idx = 0;
 	curr = stack_b->head;
 	while (i < stack_b->size)
@@ -45,7 +45,7 @@ int	find_target_index_stack_b(t_stack *stack_b, int val)
 
 	i = 0;
 	target_idx = -1;
-	best_smaller = INT_MIN;
+	best_smaller = LONG_MIN;
 	curr = stack_b->head;
 	while (i < stack_b->size)
 	{
