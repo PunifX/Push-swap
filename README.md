@@ -140,22 +140,97 @@ With the default `--adaptive` selector, 100 random numbers use between 570 and 1
 
 ```
 .
+├── bonus
+│   ├── include
+│   │   └── push_swap_bonus.h
+│   └── src
+│       ├── error
+│       │   └── ft_clearall_bonus.c
+│       ├── metrics
+│       │   └── compute_disorder_bonus.c
+│       ├── operations
+│       │   ├── op_push_bonus.c
+│       │   ├── op_rev_rotate_bonus.c
+│       │   ├── op_rotate_bonus.c
+│       │   └── op.swap_bonus.c
+│       ├── parsing
+│       │   ├── parse_args_bonus.c
+│       │   ├── validate_input_bonus.c
+│       │   └── validate_parameter_bonus.c
+│       ├── push_swap_bonus.c
+│       ├── sort
+│       │   └── sort_bonus.c
+│       ├── stack
+│       │   ├── create_node_bonus.c
+│       │   ├── ft_clear_split_bonus.c
+│       │   ├── insert_at_tail_bonus.c
+│       │   ├── stack_clear_bonus.c
+│       │   └── stack_setup_bonus.c
+│       └── utils
+│           ├── ft_atoi_bonus.c
+│           ├── ft_printf_bonus.c
+│           ├── ft_putchar_bonus.c
+│           ├── ft_putnmbr_bonus.c
+│           ├── ft_putstr_bonus.c
+│           ├── ft_split_bonus.c
+│           ├── ft_strcmp_bonus.c
+│           ├── ft_strlcpy_bonus.c
+│           ├── get_next_line_bonus.c
+│           └── get_next_line_utils_bonus.c
+├── include
+│   └── push_swap.h
 ├── Makefile
-├── include/push_swap.h        # structures and prototypes of push_swap
-├── src/
-│   ├── main.c
-│   ├── init_struct/           # flags, error and operation counters initialisation
-│   ├── main_utils/            # argument parsing, strategy dispatch, --bench output
-│   ├── metrics/               # disorder computation
-│   ├── operations/            # sa sb ss pa pb ra rb rr rra rrb rrr (print + count)
-│   ├── parsing/               # integer validation, duplicates, flags
-│   ├── sorting/               # sort_simple, sort_medium, sort_complex
-│   ├── sort_utils/            # rank assignment, target search, sort_three, rotation helpers
-│   ├── stack/                 # node creation, insertion, clearing
-│   └── utils/                 # ft_printf, ft_split, ft_atoi and string helpers
-└── bonus/
-    ├── include/bonus.h
-    └── src/                   # checker: parsing, operations, get_next_line, instruction runner
+├── README.md
+└── src
+    ├── init_struct
+    │   ├── init_error.c
+    │   ├── init_flags.c
+    │   └── init_ops.c
+    ├── main_utils
+    │   ├── bench.c
+    │   ├── parse_input.c
+    │   └── run_sort.c
+    ├── metrics
+    │   └── compute_disorder.c
+    ├── operations
+    │   ├── op_push.c
+    │   ├── op_rev_rotate.c
+    │   ├── op_rotate.c
+    │   └── op.swap.c
+    ├── parsing
+    │   ├── parse_args.c
+    │   ├── validate_input.c
+    │   └── validate_parameter.c
+    ├── push_swap.c
+    ├── sorting
+    │   ├── sort_complex.c
+    │   ├── sort_medium.c
+    │   └── sort_simple.c
+    ├── sort_utils
+    │   ├── complex_sort_utils
+    │   │   └── rank_assignment.c
+    │   └── simple_sort_utils
+    │       ├── find_smallest_value_stack_a.c
+    │       ├── find_target_index_stack_a.c
+    │       ├── find_target_index_stack_b.c
+    │       ├── handle_ops.c
+    │       ├── sort_five.c
+    │       └── sort_three.c
+    ├── stack
+    │   ├── create_node.c
+    │   ├── insert_at_tail.c
+    │   ├── stack_clear.c
+    │   └── stack_setup.c
+    └── utils
+        ├── ft_atoi.c
+        ├── ft_clear_split.c
+        ├── ft_dprintf.c
+        ├── ft_putchar.c
+        ├── ft_putnmbr.c
+        ├── ft_putstr.c
+        ├── ft_split.c
+        ├── ft_strcmp.c
+        └── ft_strlcpy.c
 ```
 
 ## Contributions
