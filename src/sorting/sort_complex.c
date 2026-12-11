@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:17:50 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/11 10:00:28 by yhanniou         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:03:30 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	core_sort(t_data *data, int bit)
 {
 	int	index;
 	int	rank;
-	
+
 	index = data->stack_a.size;
 	while (index)
 	{
