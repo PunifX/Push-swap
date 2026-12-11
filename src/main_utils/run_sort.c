@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   run_sort.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:46:45 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/10 16:48:57 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/11 09:52:14 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	run_sort(t_data *data)
 {
-		if (data->stack_a.size <= 3)
+	if (data->stack_a.size <= 3)
 	{
 		sort_three(data);
 		return ;

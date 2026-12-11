@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_three.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yhanniou <yhanniou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:18:28 by atatbat           #+#    #+#             */
-/*   Updated: 2026/12/10 16:27:09 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/11 09:52:04 by yhanniou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,8 @@ void	sort_three(t_data *data)
 	int	c;
 	int	max;
 
-	
 	if (data->disorder == 0)
-		return;
+		return ;
 	a = data->stack_a.head->value;
 	b = data->stack_a.head->next->value;
 	c = data->stack_a.head->prev->value;
