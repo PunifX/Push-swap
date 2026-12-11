@@ -17,6 +17,8 @@ void	sort_five(t_data *data)
 	int	size;
 	int	i;
 
+	if (!data->disorder)
+		return ;
 	i = 0;
 	rank_assign(&data->stack_a);
 	size = data->stack_a.size;
