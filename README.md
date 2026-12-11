@@ -247,6 +247,7 @@ With the default `--adaptive` selector, 100 random numbers use between 570 and 1
 ### Big-O notation
 - [Wikipedia: Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)
 - [Article: freeCodeCamp, all you need to know about Big O](https://www.freecodecamp.org/news/all-you-need-to-know-about-big-o-notation-to-crack-your-next-coding-interview-9d575e7eec4/)
+- [Algo Lab: Algo Visualizer](https://byte-sized-algorithms.vercel.app/#/big-o/6)
 - [YouTube playlist: Big-O](https://youtube.com/playlist?list=PLBZBJbE_rGRV8D7XZ08LK6z-4zPoWzu5H)
 
 ### Time and space complexity
