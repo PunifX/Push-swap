@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:17:39 by yhanniou          #+#    #+#             */
-/*   Updated: 2026/12/10 15:07:24 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:22:53 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	swap(t_stack *src)
 	t_node	*first;
 	t_node	*second;
 
-	if (src->size <= 1)
+	if (!src->head || src->size <= 1)
 		return (0);
 	first = src->head;
 	second = src->head->next;

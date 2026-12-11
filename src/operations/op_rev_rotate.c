@@ -6,7 +6,7 @@
 /*   By: atatbat <atatbat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:59:02 by atatbat           #+#    #+#             */
-/*   Updated: 2026/11/28 10:59:02 by atatbat          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:19:26 by atatbat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	rev_rotation(t_stack *src)
 {
-	if (!src || !src->head || src->size < 2)
+	if (!src->head || src->size < 2)
 		return (0);
 	src->head = src->head->prev;
 	return (1);
